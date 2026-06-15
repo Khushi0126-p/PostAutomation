@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PersonaOn Content Engine</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+body{
+    background:#f5f6f8;
+    font-family: Inter, sans-serif;
+}
+
+.card{
+    background:white;
+    border:1px solid #e5e7eb;
+    border-radius:24px;
+}
+
+.pipeline-step{
+    transition:.4s ease;
+}
+
+.pipeline-step.active{
+    border-color:#2563eb;
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(37,99,235,.08);
+}
+
+.pipeline-step.complete{
+    border-color:#16a34a;
+    background:#f0fdf4;
+}
+
+.tab.active{
+    background:#111827;
+    color:white;
+}
+
+.fade{
+    animation:fade .3s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.metric{
+    background:#fafafa;
+    border:1px solid #e5e7eb;
+    border-radius:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="max-w-7xl mx-auto px-6 py-8">
+
+    <!-- HERO -->
+
+    <div class="card p-8 mb-8">
+
+        <div class="flex flex-col lg:flex-row justify-between gap-6">
+
+            <div>
+
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 text-blue-700 text-sm font-medium mb-4">
+                    <i class="fa-solid fa-bolt"></i>
+                    PersonaOn Automation Vision
+                </div>
+
+                <h1 class="text-4xl font-bold text-gray-900 mb-3">
+                    From Meeting Intelligence
+                    <br>
+                    to Market Visibility
+                </h1>
+
+                <p class="text-gray-600 max-w-3xl text-lg">
+                    PersonaOn transforms every conversation into searchable memory,
+                    actionable intelligence, and multi-channel content.
+                </p>
+
+            </div>
+
+            <div class="flex items-start">
+
+                <button id="runBtn"
+                    class="px-6 py-4 rounded-2xl bg-black text-white font-semibold hover:bg-gray-800 transition">
+
+                    <i class="fa-solid fa-play mr-2"></i>
+                    Run Persona Simulation
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- OVERVIEW -->
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+
+        <div class="metric p-5">
+            <div class="text-sm text-gray-500">Meetings Processed</div>
+            <div class="text-3xl font-bold mt-2">1</div>
+        </div>
+
+        <div class="metric p-5">
+            <div class="text-sm text-gray-500">Insights Extracted</div>
+            <div class="text-3xl font-bold mt-2">18</div>
+        </div>
+
+        <div class="metric p-5">
+            <div class="text-sm text-gray-500">Content Assets</div>
+            <div class="text-3xl font-bold mt-2">12</div>
+        </div>
+
+        <div class="metric p-5">
+            <div class="text-sm text-gray-500">Platforms Automated</div>
+            <div class="text-3xl font-bold mt-2">4</div>
+        </div>
+
+    </div>
+
+    <div class="grid xl:grid-cols-2 gap-8">
+
+        <!-- LEFT -->
+
+        <div>
+
+            <div class="card p-6">
+
+                <div class="flex justify-between items-center mb-6">
+
+                    <h2 class="text-2xl font-semibold">
+                        Persona Content Engine
+                    </h2>
+
+                    <div id="workflowStatus"
+                        class="text-sm text-green-600 font-medium">
+                        Ready
+                    </div>
+
+                </div>
+
+                <div class="space-y-4">
+
+                    <!-- STEP 1 -->
+
+                    <div id="step1"
+                        class="pipeline-step border rounded-3xl p-5">
+
+                        <div class="flex gap-4">
+
+                            <div class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center">
+                                <i class="fa-solid fa-video text-blue-600"></i>
+                            </div>
+
+                            <div class="flex-1">
+
+                                <div class="font-semibold text-lg">
+                                    Persona Meeting Captured
+                                </div>
+
+                                <div class="text-gray-500 text-sm mb-4">
+                                    Persona joins the call, records context,
+                                    participants, discussion and decisions.
+                                </div>
+
+                                <div class="bg-gray-50 border rounded-2xl p-4">
+
+                                    <div class="font-medium">
+                                        Founder Growth Review
+                                    </div>
+
+                                    <div class="text-sm text-gray-500 mt-1">
+                                        Today • 10:30 AM
+                                    </div>
+
+                                    <div class="mt-3 text-sm">
+                                        👤 Sarah Johnson (VC Partner)
+                                    </div>
+
+                                    <div class="mt-2 flex gap-2 flex-wrap">
+
+                                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs">
+                                            Pre-Meeting Brief Ready
+                                        </span>
+
+                                        <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs">
+                                            Recording Live
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div id="s1" class="text-gray-400">
+                                Waiting
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- STEP 2 -->
+
+                    <div id="step2"
+                        class="pipeline-step border rounded-3xl p-5">
+
+                        <div class="flex gap-4">
+
+                            <div class="w-14 h-14 rounded-2xl bg-green-50 flex items-center justify-center">
+                                <i class="fa-solid fa-book-open text-green-600"></i>
+                            </div>
+
+                            <div class="flex-1">
+
+                                <div class="font-semibold text-lg">
+                                    Meeting Memory Created
+                                </div>
+
+                                <div class="text-gray-500 text-sm">
+                                    Persona converts conversations into
+                                    searchable institutional memory.
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2 mt-3">
+
+                                    <div class="bg-gray-50 p-3 rounded-xl text-sm">
+                                        Participants
+                                    </div>
+
+                                    <div class="bg-gray-50 p-3 rounded-xl text-sm">
+                                        Decisions
+                                    </div>
+
+                                    <div class="bg-gray-50 p-3 rounded-xl text-sm">
+                                        Topics
+                                    </div>
+
+                                    <div class="bg-gray-50 p-3 rounded-xl text-sm">
+                                        Action Items
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div id="s2">Waiting</div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- STEP 3 -->
+
+                    <div id="step3"
+                        class="pipeline-step border rounded-3xl p-5">
+
+                        <div class="flex gap-4">
+
+                            <div class="w-14 h-14 rounded-2xl bg-purple-50 flex items-center justify-center">
+                                <i class="fa-solid fa-brain text-purple-600"></i>
+                            </div>
+
+                            <div class="flex-1">
+
+                                <div class="font-semibold text-lg">
+                                    Persona Intelligence Layer
+                                </div>
+
+                                <div class="text-gray-500 text-sm mb-3">
+                                    AI identifies what matters, why it matters,
+                                    and what should happen next.
+                                </div>
+
+                                <div class="grid grid-cols-4 gap-2">
+
+                                    <div class="bg-gray-50 p-3 rounded-xl text-center">
+                                        <div class="font-bold">3</div>
+                                        <div class="text-xs">Insights</div>
+                                    </div>
+
+                                    <div class="bg-gray-50 p-3 rounded-xl text-center">
+                                        <div class="font-bold">5</div>
+                                        <div class="text-xs">Actions</div>
+                                    </div>
+
+                                    <div class="bg-gray-50 p-3 rounded-xl text-center">
+                                        <div class="font-bold">2</div>
+                                        <div class="text-xs">Opps</div>
+                                    </div>
+
+                                    <div class="bg-gray-50 p-3 rounded-xl text-center">
+                                        <div class="font-bold">1</div>
+                                        <div class="text-xs">Risk</div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div id="s3">Waiting</div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- STEP 4 -->
+
+                    <div id="step4"
+                        class="pipeline-step border rounded-3xl p-5">
+
+                        <div class="flex gap-4">
+
+                            <div class="w-14 h-14 rounded-2xl bg-orange-50 flex items-center justify-center">
+                                <i class="fa-solid fa-wand-magic-sparkles text-orange-600"></i>
+                            </div>
+
+                            <div class="flex-1">
+
+                                <div class="font-semibold text-lg">
+                                    Content Engine Activated
+                                </div>
+
+                                <div class="text-gray-500 text-sm">
+                                    One meeting becomes platform-specific content.
+                                </div>
+
+                                <div class="mt-3 text-sm font-medium">
+                                    1 Meeting → 4 Formats → 12 Content Assets
+                                </div>
+
+                            </div>
+
+                            <div id="s4">Waiting</div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- STEP 5 -->
+
+                    <div id="step5"
+                        class="pipeline-step border rounded-3xl p-5">
+
+                        <div class="flex gap-4">
+
+                            <div class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center">
+                                <i class="fa-solid fa-paper-plane text-blue-600"></i>
+                            </div>
+
+                            <div class="flex-1">
+
+                                <div class="font-semibold text-lg">
+                                    Social Distribution Engine
+                                </div>
+
+                                <div class="text-gray-500 text-sm">
+                                    Content is scheduled and distributed automatically.
+                                </div>
+
+                                <div class="flex gap-2 mt-3 flex-wrap">
+
+                                    <span class="px-3 py-1 bg-gray-100 rounded-full text-xs">
+                                        Buffer
+                                    </span>
+
+                                    <span class="px-3 py-1 bg-gray-100 rounded-full text-xs">
+                                        Hootsuite
+                                    </span>
+
+                                    <span class="px-3 py-1 bg-gray-100 rounded-full text-xs">
+                                        Typefully
+                                    </span>
+
+                                    <span class="px-3 py-1 bg-gray-100 rounded-full text-xs">
+                                        Taplio
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <div id="s5">Waiting</div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="card p-6">
+
+            <div class="flex justify-between items-center mb-6">
+
+                <div>
+
+                    <h2 class="text-2xl font-semibold">
+                        Meeting → Content Relationship
+                    </h2>
+
+                    <div class="text-gray-500 mt-1">
+                        Founder Growth Review • 47 mins
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="grid grid-cols-4 gap-3 mb-6">
+
+                <button class="tab active rounded-xl border p-3"
+                    data-tab="linkedin">
+                    LinkedIn
+                </button>
+
+                <button class="tab rounded-xl border p-3"
+                    data-tab="x">
+                    X
+                </button>
+
+                <button class="tab rounded-xl border p-3"
+                    data-tab="reddit">
+                    Reddit
+                </button>
+
+                <button class="tab rounded-xl border p-3"
+                    data-tab="instagram">
+                    Instagram
+                </button>
+
+            </div>
+
+            <div id="content"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const content=document.getElementById("content");
+
+const posts={
+
+linkedin:`
+<div class="fade">
+<div class="border rounded-3xl p-6">
+<h3 class="font-bold text-xl mb-4">LinkedIn Thought Leadership</h3>
+
+<p class="text-gray-700">
+One insight from today's founder meeting:
+the best companies don't collect information,
+they compound it.
+</p>
+
+<p class="mt-4 text-gray-700">
+PersonaOn turns every conversation into memory,
+making each future interaction smarter.
+</p>
+
+<p class="mt-4 text-blue-600">
+#AI #MeetingIntelligence #FutureOfWork #Productivity
+</p>
+</div>
+</div>
+`,
+
+x:`
+<div class="fade">
+<div class="border rounded-3xl p-6">
+<h3 class="font-bold text-xl mb-4">X Thread</h3>
+
+<p>Every meeting creates value.</p>
+<p>Most teams lose it.</p>
+<p class="mt-3">
+PersonaOn captures conversations,
+builds memory,
+and turns them into content automatically.
+</p>
+</div>
+</div>
+`,
+
+reddit:`
+<div class="fade">
+<div class="border rounded-3xl p-6">
+<h3 class="font-bold text-xl mb-4">Reddit Discussion</h3>
+
+<p>
+How does your team preserve knowledge from meetings?
+</p>
+
+<p class="mt-4">
+We're experimenting with AI-generated organizational memory and
+content creation from meeting recordings.
+</p>
+</div>
+</div>
+`,
+
+instagram:`
+<div class="fade">
+<div class="border rounded-3xl p-6">
+<div class="bg-gradient-to-r from-pink-100 to-orange-100 rounded-2xl p-12 text-center mb-4">
+
+<div class="text-3xl font-bold">
+Turn Every Meeting
+Into Content
+</div>
+
+</div>
+
+<p>
+Reel Hook:
+Your next social media campaign may already exist
+inside your last meeting.
+</p>
+
+</div>
+</div>
+`
+};
+
+content.innerHTML=posts.linkedin;
+
+document.querySelectorAll(".tab").forEach(btn=>{
+
+btn.onclick=()=>{
+
+document.querySelectorAll(".tab")
+.forEach(t=>t.classList.remove("active"));
+
+btn.classList.add("active");
+
+content.innerHTML=posts[btn.dataset.tab];
+
+};
+
+});
+
+const steps=[
+["step1","s1","Persona joined Founder Growth Review..."],
+["step2","s2","Loading meeting context......"],
+["step3","s3","Fetching relationship history......"],
+["step4","s4","Recording conversation......"],
+["step5","s5","Scheduling Posts..."]
+];
+
+document.getElementById("runBtn").onclick=async()=>{
+
+for(let s of steps){
+
+document.getElementById(s[0]).classList.add("active");
+
+document.getElementById(s[1]).innerHTML=
+'<i class="fa-solid fa-spinner fa-spin text-blue-500"></i>';
+
+await new Promise(r=>setTimeout(r,1600));
+
+document.getElementById(s[0]).classList.remove("active");
+document.getElementById(s[0]).classList.add("complete");
+
+document.getElementById(s[1]).innerHTML=
+'<i class="fa-solid fa-circle-check text-green-600"></i>';
+
+}
+
+document.getElementById("workflowStatus").innerHTML=
+"✓ Meeting Intelligence → Content Distributed";
+
+};
+
+</script>
+
+</body>
+</html>

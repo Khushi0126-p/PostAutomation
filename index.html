@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PersonaOn Blog-to-Social Automation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f8fc;
+      --panel: #ffffff;
+      --ink: #111827;
+      --muted: #667085;
+      --line: #e5e7eb;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --shadow: 0 18px 45px rgba(17, 24, 39, 0.06);
+      --shadow-strong: 0 24px 70px rgba(37, 99, 235, 0.10);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, #eef4ff 0, #f6f8fc 330px, #f6f8fc 100%);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, textarea, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .6; }
+
+    .shell {
+      width: min(1500px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 24px 0 40px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding: 18px;
+      border: 1px solid rgba(203, 213, 225, .8);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .86);
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius);
+      background: #111827;
+      color: white;
+      font-weight: 800;
+      box-shadow: 0 12px 30px rgba(17, 24, 39, .2);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 32px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: white;
+      color: #475467;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(360px, .86fr) minmax(480px, 1.14fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .left, .right {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .left > .panel, .right > .panel {
+      margin-top: 0 !important;
+    }
+
+    .source-panel { order: 1; }
+    .workflow-panel { order: 2; }
+    .analytics-panel { order: 3; }
+
+    .source-panel {
+      border-color: #c7d2fe;
+      box-shadow: var(--shadow-strong);
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #ffffff, #fbfcff);
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .panel-head p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .panel-body { padding: 18px; }
+
+    .source textarea {
+      width: 100%;
+      min-height: 350px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      color: var(--ink);
+      background: #fbfcff;
+      line-height: 1.55;
+      outline: none;
+    }
+
+    .source textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+    }
+
+    .upload {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      border: 1px dashed #b8c2d6;
+      border-radius: var(--radius);
+      padding: 12px;
+      background: #fbfcff;
+    }
+
+    .source-footer {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .source-stat {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px;
+      background: white;
+    }
+
+    .source-stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .source-stat strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .upload strong { display: block; font-size: 14px; }
+    .upload span { color: var(--muted); font-size: 12px; }
+    .upload input { max-width: 230px; }
+
+    .tone-row {
+      display: grid;
+      grid-template-columns: minmax(160px, 1fr) minmax(180px, .75fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      color: #344054;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .select {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 9px 11px;
+      background: white;
+      color: var(--ink);
+      outline: none;
+      font-weight: 700;
+    }
+
+    .select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 9px 13px;
+      background: white;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .btn.primary {
+      border-color: #111827;
+      background: #111827;
+      color: white;
+    }
+
+    .btn.blue {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: white;
+    }
+
+    .btn.green {
+      border-color: #bbf7d0;
+      background: var(--green-soft);
+      color: #15803d;
+    }
+
+    .btn.warn {
+      border-color: #fde68a;
+      background: var(--amber-soft);
+      color: #a16207;
+    }
+
+    .workflow {
+      display: grid;
+      gap: 8px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 34px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px;
+      background: #fbfcff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: #dbeafe;
+    }
+
+    .step-dot {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius);
+      background: #eef2f7;
+      color: #475467;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .step.active {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .step.done {
+      border-color: #bbf7d0;
+      background: var(--green-soft);
+    }
+
+    .step.done::before { background: var(--green); }
+    .step.active::before { background: var(--blue); }
+
+    .step.active .step-dot {
+      background: var(--blue);
+      color: white;
+    }
+
+    .step.done .step-dot {
+      background: var(--green);
+      color: white;
+    }
+
+    .step strong {
+      display: block;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+
+    .step span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .status {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: #fbfcff;
+      min-height: 78px;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .takeaways {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .takeaways .pill {
+      background: var(--blue-soft);
+      border-color: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 700;
+      white-space: normal;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fbfcff;
+      color: #344054;
+      font-weight: 900;
+    }
+
+    .tab.active {
+      background: #111827;
+      color: white;
+      border-color: #111827;
+    }
+
+    .post-tools {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .editor {
+      width: 100%;
+      min-height: 360px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: #fbfcff;
+      color: var(--ink);
+      line-height: 1.55;
+      outline: none;
+    }
+
+    .editor:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+    }
+
+    .empty {
+      display: grid;
+      place-items: center;
+      min-height: 430px;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      color: var(--muted);
+      text-align: center;
+      padding: 26px;
+      background: #fbfcff;
+    }
+
+    .empty strong {
+      display: block;
+      color: var(--ink);
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .toast {
+      min-height: 22px;
+      margin-top: 12px;
+      color: #b42318;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .toast.ok { color: #15803d; }
+
+    .queue {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .queue-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: #fbfcff;
+    }
+
+    .queue-card strong { display: block; font-size: 13px; }
+    .queue-card span { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .brief-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: #fbfcff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+    }
+
+    .brief-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .brief-card strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .quality-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quality-item {
+      border: 1px solid #dbeafe;
+      border-radius: var(--radius);
+      background: var(--blue-soft);
+      color: #1d4ed8;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .flow-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .flow-chip {
+      min-height: 54px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 9px;
+      background: #fbfcff;
+      color: #344054;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .flow-chip span {
+      display: block;
+      color: var(--blue);
+      font-size: 11px;
+      margin-bottom: 3px;
+    }
+
+    @media (max-width: 1060px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .shell { width: min(100vw - 20px, 1500px); padding-top: 14px; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .panel-head { flex-direction: column; }
+      .tabs, .queue, .analysis-grid, .brief-grid, .quality-list, .tone-row, .source-footer, .flow-strip { grid-template-columns: 1fr; }
+      .upload { align-items: flex-start; flex-direction: column; }
+      .upload input { max-width: 100%; }
+      .step { grid-template-columns: 34px 1fr; }
+      .status { grid-column: 2; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div>
+          <h1>PersonaOn Blog-to-Social Automation</h1>
+          <p>Turn one blog into approved, platform-native content for Instagram, X, LinkedIn, and Reddit.</p>
+        </div>
+      </div>
+      <div class="pill" id="modelPill">Groq enabled</div>
+    </header>
+
+    <section class="grid">
+      <div class="left">
+        <section class="panel source source-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Blog Source</h2>
+              <p>Paste a blog or upload a PDF, DOC, DOCX, TXT, or MD file. PersonaOn analyzes the idea before writing.</p>
+            </div>
+            <span class="pill" id="wordCount">0 words</span>
+          </div>
+          <div class="panel-body">
+            <textarea id="blogInput" placeholder="Paste the blog here..."></textarea>
+            <label class="upload">
+              <span>
+                <strong>Upload blog file</strong>
+                <span>Supports PDF, DOC, DOCX, TXT, and MD files</span>
+              </span>
+              <input id="fileInput" type="file" accept=".pdf,.doc,.docx,.txt,.md,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown">
+            </label>
+            <div class="tone-row">
+              <div class="field">
+                <label for="toneSelect">Generation tone</label>
+                <select id="toneSelect" class="select">
+                  <option value="conversational">Conversational</option>
+                  <option value="formal">Formal</option>
+                  <option value="trendy">Trendy</option>
+                  <option value="bold">Bold</option>
+                  <option value="educational">Educational</option>
+                  <option value="founder">Founder-led</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Required CTA</label>
+                <div class="pill" style="min-height:42px; justify-content:center">Try PersonaOn at personaon.com</div>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn primary" id="generateBtn">Generate posts</button>
+              <button class="btn" id="sampleBtn">Use sample blog</button>
+              <button class="btn" id="clearBtn">Clear</button>
+            </div>
+            <div class="source-footer">
+              <div class="source-stat"><span>Long blog mode</span><strong id="longMode">Auto-digest ready</strong></div>
+              <div class="source-stat"><span>Model budget</span><strong>Groq TPM safe</strong></div>
+              <div class="source-stat"><span>Output flow</span><strong>Hook -> PersonaOn -> CTA</strong></div>
+            </div>
+            <div class="toast" id="message"></div>
+          </div>
+        </section>
+
+        <section class="panel analytics-panel" style="margin-top:18px">
+          <div class="panel-head">
+            <div>
+              <h2>Blog Analytics</h2>
+              <p>Source status, AI extraction, and writing guardrails in one workflow view.</p>
+            </div>
+            <span class="pill" id="sourcePill">No file loaded</span>
+          </div>
+          <div class="panel-body">
+            <div class="brief-grid">
+              <div class="brief-card"><span>Topic</span><strong id="topic">Awaiting analysis</strong></div>
+              <div class="brief-card"><span>Audience</span><strong id="audience">Awaiting analysis</strong></div>
+              <div class="brief-card"><span>PersonaOn Angle</span><strong id="angle">Awaiting analysis</strong></div>
+              <div class="brief-card"><span>Opening</span><strong>Catchy first line that earns attention</strong></div>
+              <div class="brief-card"><span>Tone</span><strong id="tone">High-positive, human, useful</strong></div>
+              <div class="brief-card"><span>Close</span><strong>Try PersonaOn at personaon.com</strong></div>
+            </div>
+            <div class="quality-list">
+              <div class="quality-item">Human, not generic</div>
+              <div class="quality-item">Platform-native length</div>
+              <div class="quality-item">PersonaOn relevance</div>
+              <div class="quality-item">Ready for approval</div>
+            </div>
+            <div class="takeaways" id="takeaways"></div>
+          </div>
+        </section>
+
+        <section class="panel workflow-panel" style="margin-top:18px">
+          <div class="panel-head">
+            <div>
+              <h2>Automation Workflow</h2>
+              <p>The process mirrors the real blog-to-social pipeline from intake to approval.</p>
+            </div>
+            <span class="pill" id="workflowState">Ready</span>
+          </div>
+          <div class="panel-body workflow" id="workflow"></div>
+        </section>
+
+      </div>
+
+      <div class="right">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Generated Platform Posts</h2>
+              <p>Edit, approve, copy, or regenerate each platform draft.</p>
+            </div>
+            <span class="pill" id="approvalPill">0/4 approved</span>
+          </div>
+          <div class="panel-body">
+            <div class="tabs" id="tabs"></div>
+            <div id="postArea" class="empty">
+              <div>
+                <strong>Ready when your blog is.</strong>
+                Paste a blog or upload a file, then generate real Groq-powered posts.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" style="margin-top:18px">
+          <div class="panel-head">
+            <div>
+              <h2>Approval & Export</h2>
+              <p>Approved drafts are ready for Buffer or your scheduling workflow.</p>
+            </div>
+            <button class="btn blue" id="exportBtn" disabled>Export approved posts</button>
+          </div>
+          <div class="panel-body">
+            <div class="queue" id="approvalQueue"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const platforms = [
+      { key: "instagram", label: "Instagram", target: "Caption + hashtags", limit: 2200 },
+      { key: "x", label: "X", target: "Short post/thread", limit: 280 },
+      { key: "linkedin", label: "LinkedIn", target: "Professional post", limit: 3000 },
+      { key: "reddit", label: "Reddit", target: "Title + discussion", limit: 4000 }
+    ];
+
+    const workflowSteps = [
+      ["New Blog Added", "Textarea or uploaded file is ready for analysis"],
+      ["AI Analyzes Blog", "Topic, audience, hook, and PersonaOn relevance"],
+      ["Instagram Post", "Positive caption with native hashtags"],
+      ["X Post", "Concise hook built for fast attention"],
+      ["LinkedIn Post", "Professional narrative with useful insight"],
+      ["Reddit Post", "Discussion-first post without ad-speak"],
+      ["Approval Stage", "Review, edit, approve, and copy"],
+      ["Ready to Schedule", "Export approved drafts for Buffer"]
+    ];
+
+    const state = {
+      result: null,
+      activePlatform: "instagram",
+      approvals: {},
+      loading: false,
+      tone: "conversational",
+      sourceName: ""
+    };
+
+    const blogInput = document.getElementById("blogInput");
+    const fileInput = document.getElementById("fileInput");
+    const generateBtn = document.getElementById("generateBtn");
+    const toneSelect = document.getElementById("toneSelect");
+    const sampleBtn = document.getElementById("sampleBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const message = document.getElementById("message");
+    const wordCount = document.getElementById("wordCount");
+    const workflow = document.getElementById("workflow");
+    const workflowState = document.getElementById("workflowState");
+    const tabs = document.getElementById("tabs");
+    const postArea = document.getElementById("postArea");
+    const approvalPill = document.getElementById("approvalPill");
+    const approvalQueue = document.getElementById("approvalQueue");
+    const exportBtn = document.getElementById("exportBtn");
+    const sourcePill = document.getElementById("sourcePill");
+    const longMode = document.getElementById("longMode");
+
+    init();
+
+    function init() {
+      renderWorkflow();
+      renderTabs();
+      renderQueue();
+      restore();
+      bindEvents();
+      updateWordCount();
+    }
+
+    function bindEvents() {
+      blogInput.addEventListener("input", updateWordCount);
+      toneSelect.addEventListener("change", () => {
+        state.tone = toneSelect.value;
+        persist();
+      });
+      generateBtn.addEventListener("click", () => generate("all"));
+      sampleBtn.addEventListener("click", useSample);
+      clearBtn.addEventListener("click", clearAll);
+      exportBtn.addEventListener("click", exportApproved);
+      fileInput.addEventListener("change", handleFile);
+    }
+
+    function renderWorkflow(activeIndex = -1, doneThrough = -1) {
+      workflow.innerHTML = workflowSteps.map((step, index) => {
+        const done = index <= doneThrough;
+        const active = index === activeIndex;
+        const mark = done ? "✓" : index + 1;
+        const className = `step ${done ? "done" : ""} ${active ? "active" : ""}`;
+        const status = done ? "Complete" : active ? "Running" : "Waiting";
+        return `
+          <div class="${className}">
+            <div class="step-dot">${mark}</div>
+            <div><strong>${step[0]}</strong><span>${step[1]}</span></div>
+            <div class="status">${status}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTabs() {
+      tabs.innerHTML = platforms.map(platform => `
+        <button class="tab ${state.activePlatform === platform.key ? "active" : ""}" data-platform="${platform.key}">
+          ${platform.label}
+        </button>
+      `).join("");
+
+      tabs.querySelectorAll(".tab").forEach(button => {
+        button.addEventListener("click", () => {
+          state.activePlatform = button.dataset.platform;
+          renderTabs();
+          renderPost();
+        });
+      });
+    }
+
+    function renderPost() {
+      if (!state.result) {
+        postArea.className = "empty";
+        postArea.innerHTML = "<div><strong>Ready when your blog is.</strong>Paste a blog or upload a file, then generate real Groq-powered posts.</div>";
+        return;
+      }
+
+      const platform = platforms.find(item => item.key === state.activePlatform);
+      const value = getPostText(state.activePlatform);
+      const approved = !!state.approvals[state.activePlatform];
+
+      postArea.className = "";
+      postArea.innerHTML = `
+        <div class="flow-strip">
+          <div class="flow-chip"><span>01 Hook</span>Catchy first line</div>
+          <div class="flow-chip"><span>02 Context</span>Conversational insight</div>
+          <div class="flow-chip"><span>03 PersonaOn</span>Meeting memory angle</div>
+          <div class="flow-chip"><span>04 CTA</span>personaon.com close</div>
+        </div>
+        <div class="post-tools">
+          <div class="post-meta">
+            <span class="pill">${platform.label}</span>
+            <span>${platform.target}</span>
+            <span id="charCount">${value.length} chars</span>
+          </div>
+          <div class="actions" style="margin-top:0">
+            <select class="select" id="regenTone" style="width:160px; min-height:40px" aria-label="Regeneration tone">
+              ${toneOptions().map(option => `<option value="${option.value}" ${state.tone === option.value ? "selected" : ""}>${option.label}</option>`).join("")}
+            </select>
+            <button class="btn" id="copyBtn">Copy</button>
+            <button class="btn" id="regenBtn">Regenerate</button>
+            <button class="btn ${approved ? "green" : "warn"}" id="approveBtn">${approved ? "Approved" : "Approve"}</button>
+          </div>
+        </div>
+        <textarea class="editor" id="postEditor">${escapeHtml(value)}</textarea>
+      `;
+
+      const editor = document.getElementById("postEditor");
+      const charCount = document.getElementById("charCount");
+      editor.addEventListener("input", () => {
+        setPostText(state.activePlatform, editor.value);
+        state.approvals[state.activePlatform] = false;
+        charCount.textContent = `${editor.value.length} chars`;
+        persist();
+        renderQueue();
+      });
+
+      document.getElementById("copyBtn").addEventListener("click", async () => {
+        await navigator.clipboard.writeText(editor.value);
+        showMessage(`${platform.label} copied to clipboard.`, true);
+      });
+
+      document.getElementById("regenTone").addEventListener("change", event => {
+        state.tone = event.target.value;
+        toneSelect.value = state.tone;
+        persist();
+      });
+
+      document.getElementById("regenBtn").addEventListener("click", () => generate(state.activePlatform));
+      document.getElementById("approveBtn").addEventListener("click", () => {
+        state.approvals[state.activePlatform] = !state.approvals[state.activePlatform];
+        persist();
+        renderPost();
+        renderQueue();
+      });
+    }
+
+    function renderQueue() {
+      const approvedCount = platforms.filter(platform => state.approvals[platform.key]).length;
+      approvalPill.textContent = `${approvedCount}/4 approved`;
+      exportBtn.disabled = approvedCount === 0;
+
+      approvalQueue.innerHTML = platforms.map(platform => {
+        const approved = !!state.approvals[platform.key];
+        return `
+          <div class="queue-card">
+            <strong>${platform.label}</strong>
+            <span>${approved ? "Approved and ready to schedule" : "Waiting for approval"}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function generate(platform) {
+      const blog = blogInput.value.trim();
+      if (blog.length < 80) {
+        showMessage("Add a longer blog first. The AI needs enough context to make good posts.");
+        return;
+      }
+
+      setLoading(true, platform === "all" ? "Generating posts..." : `Regenerating ${platform}...`);
+      showMessage("");
+
+      try {
+        await animateWorkflow(platform);
+
+      const response = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ blog, platform, tone: state.tone })
+      });
+
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || "Generation failed.");
+
+        if (platform === "all" || !state.result) {
+          state.result = payload;
+          state.approvals = {};
+        } else {
+          state.result.analysis = payload.analysis || state.result.analysis;
+          state.result.posts[platform] = payload.posts[platform];
+          state.approvals[platform] = false;
+        }
+
+        workflowState.textContent = "Approval stage";
+        renderWorkflow(-1, 6);
+        renderAnalysis();
+        renderPost();
+        renderQueue();
+        persist();
+        showMessage(platform === "all" ? "Posts generated. Review and approve each draft." : "Draft regenerated.", true);
+      } catch (error) {
+        renderWorkflow();
+        workflowState.textContent = "Needs attention";
+        showMessage(error.message || "Something went wrong.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function animateWorkflow(platform) {
+      const indexes = platform === "all"
+        ? [0, 1, 2, 3, 4, 5, 6]
+        : [1, workflowPlatformIndex(platform), 6];
+
+      let doneThrough = -1;
+      for (const index of indexes) {
+        renderWorkflow(index, doneThrough);
+        workflowState.textContent = workflowSteps[index][0];
+        await wait(230);
+        doneThrough = index;
+      }
+    }
+
+    function workflowPlatformIndex(platform) {
+      return { instagram: 2, x: 3, linkedin: 4, reddit: 5 }[platform] || 1;
+    }
+
+    function renderAnalysis() {
+      const analysis = state.result?.analysis || {};
+      document.getElementById("topic").textContent = analysis.topic || "Not detected";
+      document.getElementById("audience").textContent = analysis.audience || "Not detected";
+      document.getElementById("angle").textContent = analysis.personaOnAngle || "Not detected";
+      document.getElementById("tone").textContent = analysis.suggestedTone || "High-positive, human, useful";
+      document.getElementById("takeaways").innerHTML = (analysis.keyTakeaways || [])
+        .slice(0, 6)
+        .map(item => `<span class="pill">${escapeHtml(item)}</span>`)
+        .join("");
+    }
+
+    function getPostText(platform) {
+      const posts = state.result?.posts || {};
+      if (platform === "instagram") {
+        const post = posts.instagram || {};
+        return [post.hook, post.content, formatHashtags(post.hashtags)].filter(Boolean).join("\n\n");
+      }
+      if (platform === "x") {
+        const post = posts.x || {};
+        return [post.content, formatHashtags(post.hashtags)].filter(Boolean).join("\n\n");
+      }
+      if (platform === "linkedin") {
+        const post = posts.linkedin || {};
+        return [post.content, formatHashtags(post.hashtags)].filter(Boolean).join("\n\n");
+      }
+      const post = posts.reddit || {};
+      return [post.title ? `Title: ${post.title}` : "", post.body || ""].filter(Boolean).join("\n\n");
+    }
+
+    function setPostText(platform, value) {
+      if (!state.result?.posts) return;
+      if (platform === "reddit") {
+        const titleMatch = value.match(/^Title:\s*(.+)$/m);
+        state.result.posts.reddit.title = titleMatch ? titleMatch[1].trim() : state.result.posts.reddit.title;
+        state.result.posts.reddit.body = value.replace(/^Title:\s*.+\n*/m, "").trim();
+        return;
+      }
+
+      if (platform === "instagram") {
+        state.result.posts.instagram.content = value;
+        return;
+      }
+
+      state.result.posts[platform].content = value;
+    }
+
+    function formatHashtags(tags) {
+      if (!Array.isArray(tags)) return "";
+      return tags.map(tag => {
+        const clean = String(tag).trim().replace(/^#/, "");
+        return clean ? `#${clean}` : "";
+      }).filter(Boolean).join(" ");
+    }
+
+    async function handleFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const valid = /\.(pdf|doc|docx|txt|md)$/i.test(file.name);
+      if (!valid) {
+        showMessage("Please upload a PDF, DOC, DOCX, TXT, or MD file.");
+        fileInput.value = "";
+        return;
+      }
+
+      setLoading(true, "Extracting file...");
+      showMessage("");
+
+      try {
+        if (/\.pdf$/i.test(file.name)) {
+          const pdfText = await extractPdfInBrowser(file);
+          if (isReadableText(pdfText)) {
+            applyExtractedText(file.name, pdfText, "PDF text extracted cleanly in browser.");
+            return;
+          }
+        }
+
+        const contentBase64 = await fileToBase64(file);
+        const response = await fetch("/api/extract-file", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            fileName: file.name,
+            contentBase64
+          })
+        });
+
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || "Could not extract text from this file.");
+
+        if (!isReadableText(payload.text)) {
+          throw new Error("The extracted file text is not readable English. Try a selectable-text PDF/DOCX or paste the blog text.");
+        }
+
+        applyExtractedText(file.name, payload.text, `${file.name} loaded with ${payload.characters.toLocaleString()} characters extracted.`);
+      } catch (error) {
+        showMessage(error.message || "File extraction failed.");
+        fileInput.value = "";
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function applyExtractedText(fileName, text, successMessage) {
+      blogInput.value = normalizeReadableText(text);
+      state.sourceName = fileName;
+      sourcePill.textContent = fileName;
+      updateWordCount();
+      persist();
+      showMessage(successMessage, true);
+    }
+
+    async function extractPdfInBrowser(file) {
+      const pdfjsLib = await getPdfJs();
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer, useWorkerFetch: false, isEvalSupported: false }).promise;
+      const pages = [];
+
+      for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+        const page = await pdf.getPage(pageNumber);
+        const content = await page.getTextContent();
+        const strings = content.items
+          .map(item => item.str)
+          .filter(Boolean)
+          .join(" ");
+        pages.push(strings);
+      }
+
+      return normalizeReadableText(pages.join("\n\n"));
+    }
+
+    async function getPdfJs() {
+      if (window.pdfjsLib) return window.pdfjsLib;
+      const module = await import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs");
+      module.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
+      return module;
+    }
+
+    function exportApproved() {
+      const lines = [];
+      for (const platform of platforms) {
+        if (!state.approvals[platform.key]) continue;
+        lines.push(`## ${platform.label}`);
+        lines.push(getPostText(platform.key));
+        lines.push("");
+      }
+
+      const blob = new Blob([lines.join("\n")], { type: "text/markdown" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "personaon-approved-social-posts.md";
+      link.click();
+      URL.revokeObjectURL(url);
+      renderWorkflow(-1, 7);
+      workflowState.textContent = "Ready to schedule";
+      showMessage("Approved posts exported.", true);
+    }
+
+    function useSample() {
+      blogInput.value = `Most teams do not lose momentum because they lack meetings. They lose momentum because the useful context from those meetings disappears.
+
+Every founder call, investor update, recruiting screen, and operator sync creates a trail of decisions, objections, open loops, and relationship signals. But that intelligence usually ends up scattered across notes, CRM fields, Slack messages, and memory.
+
+The teams that win the next era of work will not simply have more data. They will have better recall. They will walk into every conversation already knowing what matters: who is in the room, what they care about, what was promised, and what needs to happen next.
+
+AI meeting memory is powerful because it changes the meeting from a one-time event into a compounding asset. Each conversation makes the next one sharper. Each follow-up becomes easier. Each relationship gets more context-rich over time.
+
+That is the shift PersonaOn is building toward: meetings that do not vanish when the call ends, but become a searchable, useful layer of professional memory.`;
+      state.sourceName = "Sample blog";
+      sourcePill.textContent = "Sample blog";
+      updateWordCount();
+      persist();
+      showMessage("Sample blog loaded.", true);
+    }
+
+    function clearAll() {
+      blogInput.value = "";
+      fileInput.value = "";
+      state.result = null;
+      state.approvals = {};
+      state.sourceName = "";
+      localStorage.removeItem("personaon-social-state");
+      updateWordCount();
+      renderWorkflow();
+      renderAnalysis();
+      renderPost();
+      renderQueue();
+      workflowState.textContent = "Ready";
+      sourcePill.textContent = "No file loaded";
+      showMessage("Cleared.", true);
+    }
+
+    function updateWordCount() {
+      const words = blogInput.value.trim().split(/\s+/).filter(Boolean).length;
+      wordCount.textContent = `${words} words`;
+      const chars = blogInput.value.trim().length;
+      if (chars > 10500) {
+        longMode.textContent = "Long blog digest active";
+      } else if (chars > 0) {
+        longMode.textContent = "Full text mode";
+      } else {
+        longMode.textContent = "Auto-digest ready";
+      }
+    }
+
+    function setLoading(value, label = "Generate posts") {
+      state.loading = value;
+      generateBtn.disabled = value;
+      sampleBtn.disabled = value;
+      clearBtn.disabled = value;
+      generateBtn.textContent = value ? label : "Generate posts";
+    }
+
+    function showMessage(text, ok = false) {
+      message.textContent = text;
+      message.className = `toast ${ok ? "ok" : ""}`;
+    }
+
+    function persist() {
+      localStorage.setItem("personaon-social-state", JSON.stringify({
+        blog: blogInput.value,
+        result: state.result,
+        activePlatform: state.activePlatform,
+        approvals: state.approvals,
+        tone: state.tone,
+        sourceName: state.sourceName
+      }));
+    }
+
+    function restore() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("personaon-social-state") || "null");
+        if (!saved) return;
+        blogInput.value = saved.blog || "";
+        state.result = saved.result || null;
+        state.activePlatform = saved.activePlatform || "instagram";
+        state.approvals = saved.approvals || {};
+        state.tone = saved.tone || "conversational";
+        state.sourceName = saved.sourceName || "";
+        toneSelect.value = state.tone;
+        sourcePill.textContent = state.sourceName || "No file loaded";
+        renderTabs();
+        renderAnalysis();
+        renderPost();
+        renderQueue();
+        if (state.result) renderWorkflow(-1, 6);
+      } catch {
+        localStorage.removeItem("personaon-social-state");
+      }
+    }
+
+    function wait(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    function toneOptions() {
+      return [
+        { value: "conversational", label: "Conversational" },
+        { value: "formal", label: "Formal" },
+        { value: "trendy", label: "Trendy" },
+        { value: "bold", label: "Bold" },
+        { value: "educational", label: "Educational" },
+        { value: "founder", label: "Founder-led" }
+      ];
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const value = String(reader.result || "");
+          resolve(value.includes(",") ? value.split(",")[1] : value);
+        };
+        reader.onerror = () => reject(new Error("Could not read this file."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function normalizeReadableText(text) {
+      return String(text || "")
+        .replace(/[^\x09\x0A\x0D\x20-\x7E\u2018\u2019\u201C\u201D\u2013\u2014]/g, " ")
+        .replace(/[□�]+/g, " ")
+        .replace(/[^\S\r\n]+/g, " ")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+    }
+
+    function isReadableText(text) {
+      const sample = normalizeReadableText(text).slice(0, 5000);
+      const letters = (sample.match(/[A-Za-z]/g) || []).length;
+      const spaces = (sample.match(/\s/g) || []).length;
+      const commonWords = (sample.match(/\b(the|and|for|with|you|your|this|that|meeting|blog|team|from|into|what|how|are|is|to|of|in)\b/gi) || []).length;
+      return sample.length > 80 && letters / Math.max(sample.length, 1) > 0.45 && spaces > 20 && commonWords > 8;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+  </script>
+</body>
+</html>

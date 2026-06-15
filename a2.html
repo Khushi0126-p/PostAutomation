@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+PersonaOn Content Engine V2
+</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#f6f7fb;
+color:#111827;
+}
+
+.glass-card{
+background:white;
+border:1px solid #e5e7eb;
+border-radius:24px;
+box-shadow:
+0 1px 2px rgba(0,0,0,.03),
+0 12px 30px rgba(0,0,0,.04);
+}
+
+.step-card{
+transition:.35s;
+}
+
+.step-card.active{
+border:2px solid #2563eb;
+transform:translateY(-2px);
+box-shadow:0 12px 25px rgba(37,99,235,.15);
+}
+
+.step-card.completed{
+border:2px solid #16a34a;
+background:#f0fdf4;
+}
+
+.tab-btn{
+transition:.3s;
+}
+
+.tab-btn.active{
+background:#111827;
+color:white;
+}
+
+.metric-card{
+background:#fafafa;
+border:1px solid #e5e7eb;
+border-radius:18px;
+}
+
+.memory-node{
+padding:12px 18px;
+border-radius:14px;
+font-weight:500;
+}
+
+.fade-in{
+animation:fade .4s ease;
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(8px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.timeline-step{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.timeline-dot{
+width:12px;
+height:12px;
+border-radius:999px;
+background:#d1d5db;
+}
+
+.timeline-dot.active{
+background:#2563eb;
+}
+
+.timeline-dot.done{
+background:#16a34a;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="max-w-7xl mx-auto px-6 py-8">
+
+<!-- HERO -->
+
+<section
+class="glass-card p-10 mb-8">
+
+<div class="flex flex-col lg:flex-row justify-between gap-8">
+
+<div>
+
+<div
+class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 text-blue-700 text-sm font-semibold mb-5">
+
+<i class="fa-solid fa-bolt"></i>
+
+PERSONAON CONTENT ENGINE
+
+</div>
+
+<h1
+class="text-5xl font-extrabold leading-tight">
+
+Turn Every Meeting
+<br>
+Into Momentum
+
+</h1>
+
+<p
+class="text-gray-600 text-lg mt-5 max-w-3xl">
+
+PersonaOn captures conversations,
+builds relationship memory,
+extracts intelligence,
+and transforms meetings into content that compounds.
+
+</p>
+
+</div>
+
+<div>
+
+<button
+id="runSimulation"
+class="bg-black hover:bg-gray-900 text-white px-8 py-4 rounded-2xl font-semibold">
+
+<i class="fa-solid fa-play mr-2"></i>
+
+Run Simulation
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- JOURNEY -->
+
+<section
+class="glass-card p-5 mb-8">
+
+<div
+class="flex flex-wrap justify-center gap-4 text-sm font-semibold">
+
+<div>Meeting</div>
+
+<i class="fa-solid fa-arrow-right text-gray-400"></i>
+
+<div>Memory</div>
+
+<i class="fa-solid fa-arrow-right text-gray-400"></i>
+
+<div>Intelligence</div>
+
+<i class="fa-solid fa-arrow-right text-gray-400"></i>
+
+<div>Content</div>
+
+<i class="fa-solid fa-arrow-right text-gray-400"></i>
+
+<div>Distribution</div>
+
+<i class="fa-solid fa-arrow-right text-gray-400"></i>
+
+<div>Analytics</div>
+
+</div>
+
+</section>
+
+<!-- KPI SECTION -->
+
+<section
+class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+
+<div class="metric-card p-5">
+
+<div class="text-gray-500 text-sm">
+Meetings Processed
+</div>
+
+<div class="text-3xl font-bold mt-2">
+1
+</div>
+
+</div>
+
+<div class="metric-card p-5">
+
+<div class="text-gray-500 text-sm">
+Insights Extracted
+</div>
+
+<div class="text-3xl font-bold mt-2">
+18
+</div>
+
+</div>
+
+<div class="metric-card p-5">
+
+<div class="text-gray-500 text-sm">
+Content Assets
+</div>
+
+<div class="text-3xl font-bold mt-2">
+12
+</div>
+
+</div>
+
+<div class="metric-card p-5">
+
+<div class="text-gray-500 text-sm">
+Platforms
+</div>
+
+<div class="text-3xl font-bold mt-2">
+4
+</div>
+
+</div>
+
+</section>
+
+<div
+class="grid xl:grid-cols-2 gap-8">
+
+<!-- LEFT PANEL -->
+
+<div
+class="space-y-5">
+
+<!-- STEP 1 -->
+
+<div
+id="step1"
+class="glass-card step-card p-6">
+
+<div class="flex justify-between">
+
+<div>
+
+<h3 class="font-bold text-xl">
+1. Persona Meeting Captured
+</h3>
+
+<p class="text-gray-500 mt-1">
+Persona joins and captures the meeting.
+</p>
+
+</div>
+
+<div id="status1">
+Waiting
+</div>
+
+</div>
+
+<div
+class="bg-gray-50 rounded-2xl border mt-5 p-4">
+
+<div class="flex justify-between">
+
+<div>
+
+<div class="font-semibold">
+Founder Growth Review
+</div>
+
+<div class="text-sm text-gray-500">
+Today • 10:30 AM
+</div>
+
+</div>
+
+<div
+class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs">
+
+Recording Live
+
+</div>
+
+</div>
+
+<div class="flex items-center gap-3 mt-5">
+
+<div
+class="w-12 h-12 rounded-full bg-gray-300"></div>
+
+<div>
+
+<div class="font-medium">
+Sarah Johnson
+</div>
+
+<div class="text-sm text-gray-500">
+VC Partner
+</div>
+
+</div>
+
+</div>
+
+<div
+class="grid grid-cols-2 gap-3 mt-5">
+
+<div
+class="bg-white border rounded-xl p-3 text-sm">
+
+7 Previous Meetings
+
+</div>
+
+<div
+class="bg-white border rounded-xl p-3 text-sm">
+
+3 Open Follow-Ups
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 2 -->
+
+<div
+id="step2"
+class="glass-card step-card p-6">
+
+<div class="flex justify-between">
+
+<div>
+
+<h3 class="font-bold text-xl">
+2. Relationship Memory
+</h3>
+
+<p class="text-gray-500">
+Persona connects people, history and context.
+</p>
+
+</div>
+
+<div id="status2">
+Waiting
+</div>
+
+</div>
+
+</div>
+
+<!-- MEMORY GRAPH -->
+
+<div
+class="glass-card p-6">
+
+<h3
+class="font-bold text-lg mb-2">
+
+Relationship Memory Graph
+
+</h3>
+
+<p
+class="text-gray-500 text-sm mb-5">
+
+Every meeting compounds knowledge.
+
+</p>
+
+<div
+class="flex flex-wrap gap-3 items-center">
+
+<div
+class="memory-node bg-gray-100">
+
+Founder Review
+
+</div>
+
+<i class="fa-solid fa-arrow-right"></i>
+
+<div
+class="memory-node bg-blue-100">
+
+Sarah Johnson
+
+</div>
+
+<i class="fa-solid fa-arrow-right"></i>
+
+<div
+class="memory-node bg-green-100">
+
+Previous Meetings
+
+</div>
+
+<i class="fa-solid fa-arrow-right"></i>
+
+<div
+class="memory-node bg-purple-100">
+
+Action Items
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 3 -->
+
+<div
+id="step3"
+class="glass-card step-card p-6">
+
+<div class="flex justify-between">
+
+<div>
+
+<h3 class="font-bold text-xl">
+3. Persona Intelligence
+</h3>
+
+<p class="text-gray-500">
+Insights, risks, opportunities and actions.
+</p>
+
+</div>
+
+<div id="status3">
+Waiting
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 4 -->
+
+<div
+id="step4"
+class="glass-card step-card p-6">
+
+<div class="flex justify-between">
+
+<div>
+
+<h3 class="font-bold text-xl">
+4. Content Engine
+</h3>
+
+<p class="text-gray-500">
+Create content for every platform.
+</p>
+
+</div>
+
+<div id="status4">
+Waiting
+</div>
+
+</div>
+
+</div>
+<!-- STEP 5 -->
+
+<div
+id="step5"
+class="glass-card step-card p-6">
+
+<div class="flex justify-between">
+
+<div>
+
+<h3 class="font-bold text-xl">
+5. Distribution Engine
+</h3>
+
+<p class="text-gray-500">
+Apply content calendar and publishing strategy.
+</p>
+
+</div>
+
+<div id="status5">
+Waiting
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 6 -->
+
+<div
+id="step6"
+class="glass-card step-card p-6">
+
+<div class="flex justify-between">
+
+<div>
+
+<h3 class="font-bold text-xl">
+6. Performance Analytics
+</h3>
+
+<p class="text-gray-500">
+Forecast engagement and content performance.
+</p>
+
+</div>
+
+<div id="status6">
+Waiting
+</div>
+
+</div>
+
+</div>
+
+<!-- CONTENT GENERATION STATUS -->
+
+<div
+class="glass-card p-6">
+
+<h3 class="font-bold text-lg mb-4">
+Live Content Generation Status
+</h3>
+
+<ul
+id="contentStatus"
+class="space-y-3 text-sm">
+
+<li class="text-gray-500">
+Waiting for workflow execution...
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- RIGHT PANEL -->
+
+<div
+class="space-y-5">
+
+<!-- CONTENT HUB -->
+
+<div
+class="glass-card p-6">
+
+<div class="flex items-center justify-between mb-5">
+
+<div>
+
+<h2 class="text-2xl font-bold">
+Content Hub
+</h2>
+
+<p class="text-gray-500 text-sm">
+AI generated content from a single meeting
+</p>
+
+</div>
+
+<div
+class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs">
+
+4 Platforms
+
+</div>
+
+</div>
+
+<!-- TABS -->
+
+<div
+class="grid grid-cols-4 gap-2 mb-6">
+
+<button
+class="tab-btn active border rounded-xl p-3"
+data-tab="linkedin">
+
+<i class="fa-brands fa-linkedin mr-2"></i>
+
+LinkedIn
+
+</button>
+
+<button
+class="tab-btn border rounded-xl p-3"
+data-tab="x">
+
+<i class="fa-brands fa-x-twitter mr-2"></i>
+
+X
+
+</button>
+
+<button
+class="tab-btn border rounded-xl p-3"
+data-tab="reddit">
+
+<i class="fa-brands fa-reddit mr-2"></i>
+
+Reddit
+
+</button>
+
+<button
+class="tab-btn border rounded-xl p-3"
+data-tab="instagram">
+
+<i class="fa-brands fa-instagram mr-2"></i>
+
+Instagram
+
+</button>
+
+</div>
+
+<!-- CONTENT OUTPUT -->
+
+<div
+id="tabContent"
+class="fade-in">
+
+<!-- LINKEDIN DEFAULT -->
+
+<div id="linkedinContent">
+
+<div
+class="bg-blue-50 text-blue-700 inline-block px-3 py-1 rounded-full text-xs mb-4">
+
+Thought Leadership Post
+
+</div>
+
+<h2
+class="text-2xl font-bold mb-4">
+
+The biggest productivity leak inside most companies isn't meetings.
+
+</h2>
+
+<p class="mb-4">
+It's what happens after them.
+</p>
+
+<p class="mb-4">
+Great conversations generate ideas.
+Important decisions get made.
+Next steps are agreed upon.
+</p>
+
+<p class="mb-4">
+Then a week later,
+everyone is relying on memory.
+</p>
+
+<p class="mb-4">
+AI is changing that.
+
+Instead of treating meetings as one-time events,
+we can treat them as living assets that compound over time.
+</p>
+
+<p class="mb-4">
+Every discussion creates context.
+
+Every follow-up adds knowledge.
+
+Every interaction makes future conversations smarter.
+</p>
+
+<p class="font-semibold">
+What percentage of your team's knowledge disappears after a meeting?
+</p>
+
+<div class="mt-6 text-blue-600">
+
+#MeetingIntelligence
+
+#AI
+
+#FutureOfWork
+
+#KnowledgeManagement
+
+#Productivity
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PUBLISHING CALENDAR -->
+
+<div
+class="glass-card p-6">
+
+<div class="flex justify-between items-center mb-5">
+
+<h3 class="text-xl font-bold">
+Publishing Queue
+</h3>
+
+<div
+class="text-sm text-green-600 font-semibold">
+
+Auto Scheduled
+
+</div>
+
+</div>
+
+<div class="space-y-3">
+
+<div
+class="flex justify-between items-center border rounded-xl p-4">
+
+<div>
+
+<div class="font-medium">
+LinkedIn Post
+</div>
+
+<div class="text-sm text-gray-500">
+Tomorrow • 09:00 AM
+</div>
+
+</div>
+
+<span
+class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs">
+
+Scheduled
+
+</span>
+
+</div>
+
+<div
+class="flex justify-between items-center border rounded-xl p-4">
+
+<div>
+
+<div class="font-medium">
+X Thread
+</div>
+
+<div class="text-sm text-gray-500">
+Tomorrow • 01:00 PM
+</div>
+
+</div>
+
+<span
+class="bg-gray-100 px-3 py-1 rounded-full text-xs">
+
+Scheduled
+
+</span>
+
+</div>
+
+<div
+class="flex justify-between items-center border rounded-xl p-4">
+
+<div>
+
+<div class="font-medium">
+Reddit Discussion
+</div>
+
+<div class="text-sm text-gray-500">
+Tomorrow • 04:00 PM
+</div>
+
+</div>
+
+<span
+class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs">
+
+Scheduled
+
+</span>
+
+</div>
+
+<div
+class="flex justify-between items-center border rounded-xl p-4">
+
+<div>
+
+<div class="font-medium">
+Instagram Reel
+</div>
+
+<div class="text-sm text-gray-500">
+Tomorrow • 07:00 PM
+</div>
+
+</div>
+
+<span
+class="bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-xs">
+
+Scheduled
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CAMPAIGN FORECAST -->
+
+<div
+class="glass-card p-6">
+
+<div class="flex justify-between items-center mb-5">
+
+<h3 class="text-xl font-bold">
+Campaign Impact Forecast
+</h3>
+
+<i class="fa-solid fa-chart-line text-green-500"></i>
+
+</div>
+
+<div
+class="grid grid-cols-2 gap-4">
+
+<div class="metric-card p-4">
+
+<div class="text-xs text-gray-500">
+Assets Generated
+</div>
+
+<div class="text-3xl font-bold mt-2">
+12
+</div>
+
+</div>
+
+<div class="metric-card p-4">
+
+<div class="text-xs text-gray-500">
+Platforms
+</div>
+
+<div class="text-3xl font-bold mt-2">
+4
+</div>
+
+</div>
+
+<div class="metric-card p-4">
+
+<div class="text-xs text-gray-500">
+Estimated Reach
+</div>
+
+<div class="text-3xl font-bold mt-2">
+18.5K
+</div>
+
+</div>
+
+<div class="metric-card p-4">
+
+<div class="text-xs text-gray-500">
+Engagement Rate
+</div>
+
+<div class="text-3xl font-bold mt-2">
+6.2%
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<!-- HIDDEN CONTENT TEMPLATES -->
+
+<div id="templates" class="hidden">
+
+<!-- LINKEDIN -->
+
+<div id="linkedinTemplate">
+
+<div
+class="bg-blue-50 text-blue-700 inline-block px-3 py-1 rounded-full text-xs mb-4">
+
+LinkedIn Thought Leadership
+
+</div>
+
+<h2 class="text-2xl font-bold mb-4">
+
+The biggest productivity leak inside most companies isn't meetings.
+
+</h2>
+
+<p class="mb-4">
+It's what happens after them.
+</p>
+
+<p class="mb-4">
+Great conversations generate ideas.
+
+Important decisions get made.
+
+Next steps are agreed upon.
+</p>
+
+<p class="mb-4">
+Then a week later,
+everyone is relying on memory.
+</p>
+
+<p class="mb-4">
+We've accepted this as normal.
+
+But AI is changing that.
+</p>
+
+<p class="mb-4">
+Instead of treating meetings as one-time events,
+we're starting to treat them as living assets that compound over time.
+</p>
+
+<p class="mb-4">
+Every discussion creates context.
+
+Every follow-up adds knowledge.
+
+Every interaction makes future conversations smarter.
+</p>
+
+<p class="mb-4">
+The organizations that build institutional memory will outperform those relying on scattered notes and fragmented context.
+</p>
+
+<p class="font-semibold">
+What percentage of your team's knowledge disappears after a meeting?
+</p>
+
+<div class="mt-6 text-blue-600 font-medium">
+
+#MeetingIntelligence
+
+#AI
+
+#FutureOfWork
+
+#KnowledgeManagement
+
+#Productivity
+
+</div>
+
+</div>
+
+<!-- X -->
+
+<div id="xTemplate">
+
+<div
+class="bg-black text-white inline-block px-3 py-1 rounded-full text-xs mb-4">
+
+X Thread
+
+</div>
+
+<h2 class="text-xl font-bold mb-4">
+
+Most companies don't have a meeting problem.
+
+</h2>
+
+<p class="mb-4">
+They have a memory problem.
+</p>
+
+<p class="mb-4">
+Important context gets trapped inside conversations and disappears after the call ends.
+</p>
+
+<p class="mb-4">
+
+Imagine if every meeting automatically became:
+
+</p>
+
+<ul class="list-disc ml-6 space-y-2">
+
+<li>Searchable memory</li>
+
+<li>Action items</li>
+
+<li>Follow-ups</li>
+
+<li>Content</li>
+
+</ul>
+
+<p class="mt-4">
+That's where AI becomes useful.
+</p>
+
+<p class="mt-4">
+Not replacing people.
+
+Helping people remember.
+</p>
+
+<div class="mt-6">
+
+<span class="text-blue-600">
+
+#AI #Startups #Productivity
+
+</span>
+
+</div>
+
+</div>
+
+<!-- REDDIT -->
+
+<div id="redditTemplate">
+
+<div
+class="bg-orange-100 text-orange-700 inline-block px-3 py-1 rounded-full text-xs mb-4">
+
+Reddit Discussion
+
+</div>
+
+<h2 class="text-xl font-bold mb-4">
+
+How does your team preserve knowledge from recurring meetings?
+
+</h2>
+
+<p class="mb-4">
+We're exploring systems that automatically turn conversations into searchable memory and follow-ups.
+</p>
+
+<p class="mb-4">
+For teams managing:
+
+</p>
+
+<ul class="list-disc ml-6 space-y-2">
+
+<li>Customer Calls</li>
+
+<li>Founder Meetings</li>
+
+<li>Recruiting Interviews</li>
+
+<li>Investor Updates</li>
+
+</ul>
+
+<p class="mt-4">
+What's your current process?
+</p>
+
+<p class="mt-4">
+Do you rely on notes, meeting recordings, CRM updates, or something else?
+</p>
+
+<p class="mt-4">
+Curious where most teams still struggle.
+</p>
+
+</div>
+
+<!-- INSTAGRAM -->
+
+<div id="instagramTemplate">
+
+<div
+class="rounded-3xl p-10 bg-gradient-to-r from-pink-100 to-orange-100 text-center mb-6">
+
+<h2 class="text-4xl font-bold">
+
+Your Last Meeting
+
+<br>
+
+Is Worth More
+
+<br>
+
+Than You Think
+
+</h2>
+
+</div>
+
+<h3 class="font-semibold text-lg mb-3">
+
+Reel Script
+
+</h3>
+
+<p class="mb-4">
+Most teams treat meetings as disposable.
+</p>
+
+<p class="mb-4">
+The call ends.
+
+The notes disappear.
+
+The context gets lost.
+</p>
+
+<p class="mb-4">
+But what if every meeting became a reusable asset?
+</p>
+
+<ul class="list-disc ml-6 space-y-2">
+
+<li>Searchable Memory</li>
+
+<li>Follow-Ups</li>
+
+<li>Action Items</li>
+
+<li>Social Content</li>
+
+</ul>
+
+<p class="mt-4">
+The future isn't more meetings.
+
+It's getting more value from the meetings you already have.
+</p>
+
+<h3 class="font-semibold text-lg mt-8 mb-3">
+Caption
+</h3>
+
+<p>
+Your calendar already contains your best content.
+
+Most teams just don't realize it.
+</p>
+
+<div class="mt-5 text-pink-600">
+
+#AI
+
+#Founders
+
+#StartupLife
+
+#MeetingIntelligence
+
+#FutureOfWork
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PERSONA INTELLIGENCE SECTION -->
+
+<div class="glass-card p-6 mt-5">
+
+<div class="flex justify-between items-center mb-5">
+
+<h3 class="font-bold text-xl">
+
+Persona Intelligence Insights
+
+</h3>
+
+<i class="fa-solid fa-brain text-purple-500"></i>
+
+</div>
+
+<div class="grid md:grid-cols-2 gap-4">
+
+<div class="metric-card p-4">
+
+<div class="text-sm text-gray-500">
+Recurring Topic
+</div>
+
+<div class="font-semibold mt-2">
+Founder Growth Strategy
+</div>
+
+</div>
+
+<div class="metric-card p-4">
+
+<div class="text-sm text-gray-500">
+Opportunity Detected
+</div>
+
+<div class="font-semibold mt-2">
+Partnership Discussion
+</div>
+
+</div>
+
+<div class="metric-card p-4">
+
+<div class="text-sm text-gray-500">
+Commitments Found
+</div>
+
+<div class="font-semibold mt-2">
+5 Action Items
+</div>
+
+</div>
+
+<div class="metric-card p-4">
+
+<div class="text-sm text-gray-500">
+Follow-Up Priority
+</div>
+
+<div class="font-semibold mt-2">
+High
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ORGANIZATIONAL MEMORY -->
+
+<div class="glass-card p-6 mt-5">
+
+<h3 class="font-bold text-xl mb-4">
+
+Organizational Memory Growth
+
+</h3>
+
+<div class="space-y-4">
+
+<div>
+
+<div class="flex justify-between text-sm">
+
+<span>Relationship Context</span>
+
+<span>92%</span>
+
+</div>
+
+<div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+
+<div class="bg-blue-500 h-3 rounded-full w-[92%]"></div>
+
+</div>
+
+</div>
+
+<div>
+
+<div class="flex justify-between text-sm">
+
+<span>Meeting Intelligence</span>
+
+<span>87%</span>
+
+</div>
+
+<div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+
+<div class="bg-green-500 h-3 rounded-full w-[87%]"></div>
+
+</div>
+
+</div>
+
+<div>
+
+<div class="flex justify-between text-sm">
+
+<span>Searchable Memory</span>
+
+<span>95%</span>
+
+</div>
+
+<div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+
+<div class="bg-purple-500 h-3 rounded-full w-[95%]"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<script>
+
+/* ==========================
+   PLATFORM CONTENT
+========================== */
+
+const contentTemplates = {
+
+linkedin:
+document.getElementById("linkedinTemplate").innerHTML,
+
+x:
+document.getElementById("xTemplate").innerHTML,
+
+reddit:
+document.getElementById("redditTemplate").innerHTML,
+
+instagram:
+document.getElementById("instagramTemplate").innerHTML
+
+};
+
+/* ==========================
+   TAB SWITCHING
+========================== */
+
+const tabButtons =
+document.querySelectorAll(".tab-btn");
+
+const tabContent =
+document.getElementById("tabContent");
+
+tabButtons.forEach(button=>{
+
+button.addEventListener("click",()=>{
+
+tabButtons.forEach(btn=>{
+
+btn.classList.remove("active");
+
+});
+
+button.classList.add("active");
+
+const platform =
+button.dataset.tab;
+
+tabContent.classList.add("opacity-0");
+
+setTimeout(()=>{
+
+tabContent.innerHTML =
+contentTemplates[platform];
+
+tabContent.classList.remove("opacity-0");
+tabContent.classList.add("fade-in");
+
+},150);
+
+});
+
+});
+
+/* ==========================
+   SIMULATION DATA
+========================== */
+
+const simulationSteps = [
+
+{
+id:"step1",
+status:"status1",
+messages:[
+"Persona joined Founder Growth Review",
+"Loading relationship context",
+"Recording conversation"
+]
+},
+
+{
+id:"step2",
+status:"status2",
+messages:[
+"Identifying participants",
+"Finding prior interactions",
+"Building searchable memory"
+]
+},
+
+{
+id:"step3",
+status:"status3",
+messages:[
+"Connecting historical meetings",
+"Finding recurring themes",
+"Generating executive insights"
+]
+},
+
+{
+id:"step4",
+status:"status4",
+messages:[
+"Generating LinkedIn content",
+"Generating X thread",
+"Generating Reddit discussion",
+"Generating Instagram reel"
+]
+},
+
+{
+id:"step5",
+status:"status5",
+messages:[
+"Applying content calendar",
+"Selecting publishing windows",
+"Preparing publishing queue"
+]
+},
+
+{
+id:"step6",
+status:"status6",
+messages:[
+"Forecasting reach",
+"Estimating engagement",
+"Generating performance report"
+]
+}
+
+];
+
+/* ==========================
+   STATUS PANEL
+========================== */
+
+const contentStatus =
+document.getElementById("contentStatus");
+
+/* ==========================
+   HELPERS
+========================== */
+
+function wait(ms){
+
+return new Promise(resolve=>
+setTimeout(resolve,ms));
+
+}
+
+async function playMessages(step){
+
+const statusElement =
+document.getElementById(step.status);
+
+for(const msg of step.messages){
+
+statusElement.innerHTML =
+
+`
+<div class="text-blue-600 text-sm">
+⏳ ${msg}
+</div>
+`;
+
+await wait(850);
+
+}
+
+}
+
+function completeStep(step){
+
+const card =
+document.getElementById(step.id);
+
+card.classList.remove("active");
+
+card.classList.add("completed");
+
+const statusElement =
+document.getElementById(step.status);
+
+statusElement.innerHTML =
+
+`
+<div class="text-green-600 font-semibold">
+✓ Complete
+</div>
+`;
+
+}
+
+function activateStep(step){
+
+const card =
+document.getElementById(step.id);
+
+card.classList.add("active");
+
+}
+
+/* ==========================
+   LIVE CONTENT STATUS
+========================== */
+
+function updateGeneratedAssets(){
+
+contentStatus.innerHTML =
+
+`
+<li class="text-green-600">
+✓ LinkedIn Post Generated
+</li>
+
+<li class="text-green-600">
+✓ X Thread Generated
+</li>
+
+<li class="text-green-600">
+✓ Reddit Discussion Generated
+</li>
+
+<li class="text-green-600">
+✓ Instagram Reel Generated
+</li>
+
+<li class="text-green-600">
+✓ Publishing Calendar Updated
+</li>
+
+<li class="text-green-600">
+✓ Performance Forecast Ready
+</li>
+`;
+
+}
+
+/* ==========================
+   RUN SIMULATION
+========================== */
+
+const runButton =
+document.getElementById("runSimulation");
+
+runButton.addEventListener(
+"click",
+async ()=>{
+
+runButton.disabled = true;
+
+runButton.innerHTML =
+
+`
+<i class="fa-solid fa-spinner fa-spin mr-2"></i>
+Running Workflow...
+`;
+
+contentStatus.innerHTML =
+
+`
+<li class="text-blue-600">
+Initializing PersonaOn Workflow...
+</li>
+`;
+
+for(const step of simulationSteps){
+
+activateStep(step);
+
+await playMessages(step);
+
+completeStep(step);
+
+if(step.id==="step4"){
+
+updateGeneratedAssets();
+
+}
+
+await wait(350);
+
+}
+
+runButton.innerHTML =
+
+`
+<i class="fa-solid fa-check mr-2"></i>
+Workflow Completed
+`;
+
+runButton.classList.remove(
+"bg-black"
+);
+
+runButton.classList.add(
+"bg-green-600"
+);
+
+}
+);
+
+/* ==========================
+   INITIAL CONTENT
+========================== */
+
+tabContent.innerHTML =
+contentTemplates.linkedin;
+
+</script>
+
+</body>
+
+</html>
+

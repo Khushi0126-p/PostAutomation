@@ -1,0 +1,1163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PersonaOn - Premium Social Media Creator Studio</title>
+  
+  <!-- FontAwesome for Premium Interface & Navigation Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Premium Google Fonts: Elegant Serifs & Razor-Sharp Geometric Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Html2Canvas for Client-Side Image Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    /* Premium High-Contrast Light-Mode Design System Tokens */
+    :root {
+      --bg-workspace: #F3F4F6;        /* Soft slate studio environment */
+      --bg-card: #FFFFFF;              /* Stark pure-white card canvas */
+      --bg-block: #FAF9F6;            /* Premium warm cream interior blocks */
+      --text-main: #0F172A;           /* Deep Obsidian Slate for bold headers */
+      --text-muted: #334155;          /* Elegant, real human body copy text color */
+      --text-soft: #94A3B8;           /* Muted navigation typography metrics */
+      --color-accent: #C24D32;        /* Premium Terracotta/Coral accent color */
+      --color-accent-soft: rgba(194, 77, 50, 0.03);
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --border-thin: 1px solid rgba(15, 23, 42, 0.05);
+      --border-thick: 1px solid rgba(15, 23, 42, 0.1);
+      --shadow-premium: 0 40px 80px -25px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.01);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-workspace);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-x: hidden;
+      padding: 60px 20px;
+    }
+
+    /* Top Premium Branding Header */
+    .top-bar {
+      width: 100%;
+      max-width: 1140px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 50px;
+      padding-bottom: 25px;
+      border-bottom: var(--border-thin);
+    }
+
+    .brand-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #000000 !important;
+    }
+
+    .brand-pill {
+      background: var(--text-main);
+      color: #FFFFFF;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    /* Main Grid Workspace Layout */
+    .showcase-grid {
+      width: 100%;
+      max-width: 1140px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .preview-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      width: 100%;
+    }
+
+    /* Dynamic Platform Mockup Frame */
+    .platform-frame-wrapper {
+      width: 100%;
+      max-width: 520px;
+      background: #FFFFFF;
+      border-radius: 32px;
+      border: var(--border-thick);
+      box-shadow: var(--shadow-premium);
+      padding: 0;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+
+    .platform-header-bar {
+      display: none; 
+      padding: 20px 28px;
+      border-bottom: var(--border-thin);
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+    }
+
+    .platform-header-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--color-accent-soft);
+      border: 1px solid rgba(194, 77, 50, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--color-accent);
+    }
+
+    .platform-header-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .platform-header-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .platform-header-meta {
+      font-size: 0.72rem;
+      color: #64748B;
+    }
+
+    .platform-frame-wrapper.mode-linkedin .linkedin-header {
+      display: flex;
+    }
+
+    .platform-frame-wrapper.mode-instagram .instagram-header {
+      display: flex;
+    }
+
+    .linkedin-post-intro {
+      display: none;
+      padding: 16px 28px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      border-bottom: var(--border-thin);
+      background: #FFFFFF;
+    }
+
+    .platform-frame-wrapper.mode-linkedin .linkedin-post-intro {
+      display: block;
+    }
+
+    .platform-footer-bar {
+      display: none;
+      padding: 16px 28px;
+      background: #FFFFFF;
+      border-top: var(--border-thin);
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #64748B;
+    }
+
+    .platform-frame-wrapper.mode-linkedin .linkedin-footer {
+      display: flex;
+    }
+
+    .platform-frame-wrapper.mode-instagram .instagram-footer {
+      display: flex;
+    }
+
+    .carousel-frame {
+      width: 100%;
+      background: var(--bg-card);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .carousel-viewport {
+      width: 100%;
+      aspect-ratio: 1 / 1; 
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      transition: aspect-ratio 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .carousel-viewport:active {
+      cursor: grabbing;
+    }
+
+    .platform-frame-wrapper.ratio-portrait .carousel-viewport {
+      aspect-ratio: 4 / 5;
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 500%; 
+      height: 100%;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .carousel-card {
+      width: 20%;
+      height: 100%;
+      padding: 52px;
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      user-select: none;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .brand-logo-container .logo-text-only {
+      font-family: var(--font-sans);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #000000 !important;
+      letter-spacing: -0.04em;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-top: auto;
+      margin-bottom: auto;
+      width: 100%;
+    }
+
+    /* Print-like Elegant Serif Presentation Styling From References */
+    .hook-text {
+      font-family: var(--font-serif);
+      font-size: 2.6rem;
+      line-height: 1.15;
+      font-weight: 400;
+      color: #0F172A;
+      letter-spacing: -0.01em;
+    }
+
+    .hook-text em {
+      font-style: italic;
+      color: var(--color-accent);
+    }
+
+    /* Spacious Point System Layout - Unified Bullet Point Colors */
+    .editorial-point-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .editorial-point-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+    }
+
+    /* Explicit Rule: Fixed to a single Terracotta Coral palette token across all states */
+    .point-dot-indicator {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-accent) !important;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .point-string {
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+    }
+
+    /* Masterpiece Native Premium CTA Card From C5.png Reference */
+    .masterpiece-link-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      text-decoration: none;
+      margin: 4px 0;
+    }
+
+    .masterpiece-black-card {
+      background: #000000;
+      padding: 24px 32px;
+      border-radius: 20px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 30px 60px -15px rgba(0,0,0,0.25);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .masterpiece-black-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .masterpiece-meta-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .masterpiece-pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.06);
+      color: #FFFFFF;
+      font-size: 0.58rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+    }
+
+    .masterpiece-title {
+      font-family: var(--font-serif);
+      font-size: 2.15rem;
+      font-weight: 400;
+      color: #FFFFFF;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    
+    .masterpiece-title em {
+      font-style: italic;
+      color: var(--color-accent);
+    }
+
+    .masterpiece-circle-action {
+      width: 48px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .masterpiece-black-card:hover .masterpiece-circle-action {
+      background: var(--color-accent);
+    }
+
+    .masterpiece-circle-action i {
+      color: #FFFFFF;
+      font-size: 1rem;
+    }
+
+    .active-beacon {
+      width: 6px;
+      height: 6px;
+      background-color: #10B981;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse-beacon 1.5s infinite;
+      margin-left: 5px;
+    }
+
+    @keyframes pulse-beacon {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* Card Footer Layout From Design References */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .slide-index-counter {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      font-family: var(--font-sans);
+    }
+
+    .slide-index-counter span {
+      color: var(--color-accent);
+    }
+
+    .swipe-badge {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+    }
+
+    /* Navigation Panel Outer Controls */
+    .carousel-action-bar {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      border: var(--border-thin);
+      box-shadow: var(--shadow-premium);
+    }
+
+    .nav-arrow-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: var(--border-thin);
+      background: var(--bg-workspace);
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .nav-arrow-btn:hover {
+      background: var(--color-accent);
+      color: #FFFFFF;
+      border-color: var(--color-accent);
+    }
+
+    .nav-arrow-btn.disabled {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .dots-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #CBD5E1;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .dot.active {
+      background-color: var(--color-accent);
+      width: 14px;
+      border-radius: 4px;
+    }
+
+    .control-column {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .deck-card {
+      background: #FFFFFF;
+      border: var(--border-thin);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow-premium);
+    }
+
+    .deck-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .deck-title i {
+      color: var(--color-accent);
+    }
+
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .control-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-group-three {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      background: var(--bg-workspace);
+      border: var(--border-thin);
+      color: var(--text-muted);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn.active {
+      background: var(--text-main);
+      color: #FFFFFF;
+      border-color: var(--text-main);
+    }
+
+    .action-button-large {
+      width: 100%;
+      background: var(--color-accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(194, 77, 50, 0.15);
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--text-main);
+      color: #FFFFFF;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1000;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .toast-box.active {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 900px) {
+      .showcase-grid { grid-template-columns: 1fr; gap: 32px; }
+      .carousel-card { padding: 38px; }
+      .hook-text { font-size: 2.15rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Frame -->
+  <div class="top-bar">
+    <div class="brand-meta">
+      <div class="brand-title">PersonaOn</div>
+      <div class="brand-pill">Creator Workspace</div>
+    </div>
+    <div style="font-size: 0.75rem; color: #64748B; font-weight: 700;">
+      <i class="fa-solid fa-sparkles" style="color: var(--color-accent); margin-right: 4px;"></i> Slide Render Framework
+    </div>
+  </div>
+
+  <!-- Main Grid Workspace -->
+  <div class="showcase-grid">
+    
+    <!-- Left Column: Carousel Simulator Frame Container -->
+    <div class="preview-column">
+      
+      <div class="platform-frame-wrapper" id="platformWrapper">
+        
+        <!-- LinkedIn Header Mockup -->
+        <div class="platform-header-bar linkedin-header">
+          <div class="platform-header-avatar">P</div>
+          <div class="platform-header-text">
+            <span class="platform-header-name">PersonaOn</span>
+            <span class="platform-header-meta">Professional Identity • Sponsored</span>
+          </div>
+        </div>
+
+        <!-- Instagram Header Mockup -->
+        <div class="platform-header-bar instagram-header">
+          <div class="platform-header-avatar" style="width: 36px; height: 36px; border-radius: 50%; border: var(--border-thick); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.75rem; color: var(--text-main); background: var(--bg-block);">P</div>
+          <div class="platform-header-text">
+            <span class="platform-header-name">personaon</span>
+            <span class="platform-header-meta" style="font-size: 0.7rem;">Sponsored</span>
+          </div>
+        </div>
+
+        <!-- LinkedIn Post Intro Text -->
+        <div class="linkedin-post-intro">
+          We build the profile that speaks about you. Your current profile is static. Ready to unlock the upgrade to your network identity?
+        </div>
+
+        <!-- Main Carousel Frame -->
+        <div class="carousel-frame">
+          <div class="carousel-viewport" id="carouselViewport">
+            <div class="carousel-track" id="carouselTrack">
+              
+              <!-- SLIDE 1 -->
+              <div class="carousel-card" data-slide-name="The Identity Upgrade">
+                <div class="card-header">
+                  <div class="brand-logo-container">
+                    <span class="logo-text-only">PersonaOn</span>
+                  </div>
+                </div>
+                
+                <div class="card-body">
+                  <h2 class="hook-text">We build the profile that <em>speaks about you</em>.</h2>
+                  
+                  <div class="editorial-point-stack">
+                    <div class="editorial-point-row">
+                      <div class="point-dot-indicator"></div>
+                      <div class="point-string">Your profile is static.</div>
+                    </div>
+                    <div class="editorial-point-row">
+                      <div class="point-dot-indicator"></div>
+                      <div class="point-string">Ready to unlock the upgrade to your profile?</div>
+                    </div>
+                    <div class="editorial-point-row">
+                      <div class="point-dot-indicator"></div>
+                      <div class="point-string">Let it speak way beyond your resume, your LinkedIn, and your portfolio.</div>
+                    </div>
+                    <div class="editorial-point-row">
+                      <div class="point-dot-indicator"></div>
+                      <div class="point-string">This is how you stand out from the crowd.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-footer">
+                  <div class="slide-index-counter"><span>01</span> / 05</div>
+                  <div class="swipe-badge">Swipe <i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+              </div>
+
+              <!-- SLIDE 2 -->
+              <div class="carousel-card" data-slide-name="The Interactive Deficit">
+                <div class="card-header">
+                  <div class="brand-logo-container">
+                    <span class="logo-text-only">PersonaOn</span>
+                  </div>
+                </div>
+                
+                <div class="card-body">
+                  <h2 class="hook-text">But none can answer the <em>questions about you</em>.</h2>
+                  
+                  <div class="editorial-point-stack">
+                    <div class="editorial-point-row">
+                      <div class="point-dot-indicator"></div>
+                      <div class="point-string">Do you feel quizzed now about traditional pages?</div>
+                    </div>
+                    <div class="editorial-point-row">
+                      <div class="point-dot-indicator"></div>
+                      <div class="point-string">Well, we can build it for you instead.</div>
+                    </div>
+                    <div class="editorial-point-row">
+                      <div class="point-dot-indicator"></div>
+                      <div class="point-string">We give an actual answer to all your questions.</div>
+                    </div>
+                    <div class="editorial-point-row">
+                      <div class="point-dot-indicator"></div>
+                      <div class="point-string">Does this ring a bell?</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-footer">
+                  <div class="slide-index-counter"><span>02</span> / 05</div>
+                  <div class="swipe-badge">Swipe <i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+              </div>
+
+              <!-- SLIDE 3 -->
+              <div class="carousel-card" data-slide-name="The Core Solution">
+                <div class="card-header">
+                  <div class="brand-logo-container">
+                    <span class="logo-text-only">PersonaOn</span>
+                  </div>
+                </div>
+                
+                <div class="card-body">
+                  <h2 class="hook-text">What if your portfolio could <em>talk, remember, and represent you</em> online?</h2>
+                  
+                  <div class="editorial-point-stack">
+                    <div class="editorial-point-row">
+                      <div class="point-dot-indicator"></div>
+                      <div class="point-string">Imagine a profile that retains information about you and your story.</div>
+                    </div>
+                    <div class="editorial-point-row">
+                      <div class="point-dot-indicator"></div>
+                      <div class="point-string">Well, you do not need to go anywhere else.</div>
+                    </div>
+                    <div class="editorial-point-row">
+                      <div class="point-dot-indicator"></div>
+                      <div class="point-string">This is exactly why we built PersonaOn.</div>
+                    </div>
+                    <div class="editorial-point-row">
+                      <div class="point-dot-indicator"></div>
+                      <div class="point-string">Consider this your next go to tool.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-footer">
+                  <div class="slide-index-counter"><span>03</span> / 05</div>
+                  <div class="swipe-badge">Swipe <i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+              </div>
+
+              <!-- SLIDE 4 -->
+              <div class="carousel-card" data-slide-name="The Architectural Engine">
+                <div class="card-header">
+                  <div class="brand-logo-container">
+                    <span class="logo-text-only">PersonaOn</span>
+                  </div>
+                </div>
+                
+                <div class="card-body">
+                  <h2 class="hook-text">Explore <em>PersonaOn</em></h2>
+                  
+                  <div class="editorial-point-stack">
+                    <div class="editorial-point-row">
+                      <div class="point-dot-indicator"></div>
+                      <div class="point-string">We bring more than you could have ever imagined.</div>
+                    </div>
+                    <div class="editorial-point-row">
+                      <div class="point-dot-indicator"></div>
+                      <div class="point-string">Yes, the change is seamless.</div>
+                    </div>
+                    <div class="editorial-point-row">
+                      <div class="point-dot-indicator"></div>
+                      <div class="point-string">PersonaOn helps you create an AI persona.</div>
+                    </div>
+                    <div class="editorial-point-row">
+                      <div class="point-dot-indicator"></div>
+                      <div class="point-string">An interface built to work like your personal AI agent.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-footer">
+                  <div class="slide-index-counter"><span>04</span> / 05</div>
+                  <div class="swipe-badge">Swipe <i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+              </div>
+
+              <!-- SLIDE 5 -->
+              <div class="carousel-card" data-slide-name="The Call to Action">
+                <div class="card-header">
+                  <div class="brand-logo-container">
+                    <span class="logo-text-only">PersonaOn</span>
+                  </div>
+                </div>
+                
+                <div class="card-body">
+                  <h2 class="hook-text" style="text-align: center;">Create it. Train it. <em>Share it.</em></h2>
+                  
+                  <!-- Masterpiece Black Card Matching Reference -->
+                  <a href="https://personaon.com/" target="_blank" class="masterpiece-link-wrapper">
+                    <div class="masterpiece-black-card">
+                      <div class="masterpiece-meta-left">
+                        <span class="masterpiece-pill">Active Live Preview <span class="active-beacon"></span></span>
+                        <span class="masterpiece-title">Explore <em>personaon.com</em></span>
+                      </div>
+                      <div class="masterpiece-circle-action">
+                        <i class="fa-solid fa-arrow-right"></i>
+                      </div>
+                    </div>
+                  </a>
+
+                  <div class="editorial-point-stack" style="gap: 0; text-align: center;">
+                    <div class="point-string" style="font-size: 0.92rem; color: #475569; padding: 0 10px;">
+                      Your professional AI persona, built to handle interaction around the clock.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-footer">
+                  <div class="slide-index-counter"><span>05</span> / 05</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Platform Simulated Footer Elements -->
+          <div class="platform-footer-bar linkedin-footer">
+            <span style="font-weight: 700;"><i class="fa-regular fa-thumbs-up" style="margin-right: 6px;"></i> Like</span>
+            <span style="font-weight: 700;"><i class="fa-regular fa-comment" style="margin-right: 6px;"></i> Comment</span>
+            <span style="font-weight: 700;"><i class="fa-solid fa-retweet" style="margin-right: 6px;"></i> Repost</span>
+            <span style="font-weight: 700;"><i class="fa-regular fa-paper-plane" style="margin-right: 6px;"></i> Send</span>
+          </div>
+
+          <div class="platform-footer-bar instagram-footer">
+            <div>
+              <i class="fa-regular fa-heart" style="font-size: 1.25rem; margin-right: 14px; color: var(--text-main);"></i>
+              <i class="fa-regular fa-comment" style="font-size: 1.25rem; margin-right: 14px; color: var(--text-main);"></i>
+              <i class="fa-regular fa-paper-plane" style="font-size: 1.25rem; color: var(--text-main);"></i>
+            </div>
+            <i class="fa-regular fa-bookmark" style="font-size: 1.25rem; color: var(--text-main);"></i>
+          </div>
+
+        </div>
+
+        <!-- Navigation Dot Deck -->
+        <div class="carousel-action-bar" style="border-top: none; border-radius: 0 0 24px 24px;">
+          <button class="nav-arrow-btn disabled" id="prevBtn" onclick="moveSlide(-1)">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          
+          <div class="dots-container" id="dotsContainer">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+
+          <button class="nav-arrow-btn" id="nextBtn" onclick="moveSlide(1)">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Right Column: Settings Panel -->
+    <div class="control-column">
+      
+      <div class="deck-card">
+        <h3 class="deck-title"><i class="fa-solid fa-sliders"></i> Platform Feed Settings</h3>
+        
+        <div class="control-row">
+          <span class="control-label">Feed Wrapper Simulator</span>
+          <div class="btn-group-three">
+            <button class="ctrl-btn active" id="btnPlatformCard" onclick="setPlatform('card')">Pure Card</button>
+            <button class="ctrl-btn" id="btnPlatformLinkedin" onclick="setPlatform('linkedin')">LinkedIn</button>
+            <button class="ctrl-btn" id="btnPlatformInstagram" onclick="setPlatform('instagram')">Instagram</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <span class="control-label">Card Dimension Lock</span>
+          <div class="btn-group">
+            <button class="ctrl-btn active" id="btnRatioSquare" onclick="setRatio('square')"><i class="fa-solid fa-square"></i> 1:1 Square</button>
+            <button class="ctrl-btn" id="btnRatioPortrait" onclick="setRatio('portrait')"><i class="fa-solid fa-rectangle-portrait"></i> 4:5 Portrait</button>
+          </div>
+        </div>
+
+        <div class="control-row" style="margin-top: 12px;">
+          <button class="action-button-large" onclick="downloadCurrentCardAsImage()">
+            <i class="fa-solid fa-image"></i> Export Active Slide Image
+          </button>
+        </div>
+      </div>
+
+      <div class="deck-card">
+        <h3 class="deck-title"><i class="fa-solid fa-hashtag"></i> Post Caption Blueprint</h3>
+        <div style="background: var(--bg-block); padding: 12px; border-radius: 8px; border: var(--border-thin); font-family: monospace; font-size: 0.75rem; color: #475569; white-space: pre-wrap; word-break: break-all;">Your profile is static.
+Your resume shows what you did.
+Your LinkedIn shows what you say.
+Your portfolio shows what you built.
+But none of them can answer questions about you.
+What if your profile could talk, remember your story, and represent you online?
+That is what we are building with PersonaOn.
+PersonaOn helps you create an AI Persona that works like your personal AI agent.
+Your persona is the identity.
+The agent is the capability.
+Create it. Train it. Share it.
+
+#PersonaOn #AIPersona #PersonalAI #AIStartup #FutureOfWork #DigitalIdentity</div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Animated Success Toast Popup -->
+  <div class="toast-box" id="toast">
+    <i class="fa-solid fa-circle-check" style="color: #10B981; font-size: 1.15rem;"></i> Active slide image rendered successfully!
+  </div>
+
+  <script>
+    const track = document.getElementById('carouselTrack');
+    const dots = document.querySelectorAll('.dot');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const viewport = document.getElementById('carouselViewport');
+    const platformWrapper = document.getElementById('platformWrapper');
+    
+    const btnRatioSquare = document.getElementById('btnRatioSquare');
+    const btnRatioPortrait = document.getElementById('btnRatioPortrait');
+    const btnPlatformCard = document.getElementById('btnPlatformCard');
+    const btnPlatformLinkedin = document.getElementById('btnPlatformLinkedin');
+    const btnPlatformInstagram = document.getElementById('btnPlatformInstagram');
+    const toast = document.getElementById('toast');
+
+    let currentIndex = 0;
+    const totalSlides = 5;
+    let selectedRatio = 'square';
+    let selectedPlatform = 'card';
+
+    function updateSlide() {
+      track.style.transform = `translateX(-${currentIndex * 20}%)`;
+      
+      dots.forEach((dot, index) => {
+        if (index === currentIndex) {
+          dot.classList.add('active');
+        } else {
+          dot.classList.remove('active');
+        }
+      });
+
+      if (currentIndex === 0) {
+        prevBtn.classList.add('disabled');
+      } else {
+        prevBtn.classList.remove('disabled');
+      }
+
+      if (currentIndex === totalSlides - 1) {
+        nextBtn.classList.add('disabled');
+      } else {
+        nextBtn.classList.remove('disabled');
+      }
+    }
+
+    function moveSlide(direction) {
+      currentIndex += direction;
+      if (currentIndex < 0) currentIndex = 0;
+      if (currentIndex >= totalSlides) currentIndex = totalSlides - 1;
+      updateSlide();
+    }
+
+    function setRatio(ratio) {
+      selectedRatio = ratio;
+      if (ratio === 'portrait') {
+        platformWrapper.classList.add('ratio-portrait');
+        btnRatioPortrait.classList.add('active');
+        btnRatioSquare.classList.remove('active');
+        showToast("Preview canvas updated to 4:5 Portrait layout.");
+      } else {
+        platformWrapper.classList.remove('ratio-portrait');
+        btnRatioSquare.classList.add('active');
+        btnRatioPortrait.classList.remove('active');
+        showToast("Preview canvas updated to 1:1 Square layout.");
+      }
+    }
+
+    function setPlatform(platform) {
+      selectedPlatform = platform;
+      platformWrapper.className = "platform-frame-wrapper"; 
+      if (selectedRatio === 'portrait') {
+        platformWrapper.classList.add('ratio-portrait');
+      }
+      
+      btnPlatformCard.classList.remove('active');
+      btnPlatformLinkedin.classList.remove('active');
+      btnPlatformInstagram.classList.remove('active');
+
+      if (platform === 'linkedin') {
+        platformWrapper.classList.add('mode-linkedin');
+        btnPlatformLinkedin.classList.add('active');
+        showToast("Feed layout updated to LinkedIn Post style.");
+      } else if (platform === 'instagram') {
+        platformWrapper.classList.add('mode-instagram');
+        btnPlatformInstagram.classList.add('active');
+        showToast("Feed layout updated to Instagram Feed style.");
+      } else {
+        btnPlatformCard.classList.add('active');
+        showToast("Feed layout updated to Pure Stand-alone Card.");
+      }
+    }
+
+    function downloadCurrentCardAsImage() {
+      const cardsList = document.querySelectorAll('.carousel-card');
+      const activeCardTarget = cardsList[currentIndex];
+      const slideFileName = activeCardTarget.getAttribute('data-slide-name').toLowerCase().replace(/\s+/g, '_');
+
+      showToast("Generating image layout... please hold.");
+
+      html2canvas(activeCardTarget, {
+        scale: 2, 
+        useCORS: true,
+        allowTaint: true,
+        backgroundColor: "#FFFFFF"
+      }).then(canvasOutput => {
+        const generatedImageURL = canvasOutput.toDataURL("image/png");
+        
+        const anchorDownloadNode = document.createElement('a');
+        anchorDownloadNode.download = `personaon_slide_${currentIndex + 1}_${slideFileName}.png`;
+        anchorDownloadNode.href = generatedImageURL;
+        anchorDownloadNode.style.display = 'none';
+        
+        document.body.appendChild(anchorDownloadNode);
+        anchorDownloadNode.click();
+        document.body.removeChild(anchorDownloadNode);
+
+        showToast(`Slide ${currentIndex + 1} PNG graphic saved to downloads!`);
+      }).catch(err => {
+        console.error("Image export failed: ", err);
+        showToast("Error generating image file export.");
+      });
+    }
+
+    // Swipe Event Triggers
+    let startX = 0;
+    let endX = 0;
+    let isDragging = false;
+
+    viewport.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+      isDragging = true;
+    }, { passive: true });
+
+    viewport.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      endX = e.touches[0].clientX;
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', () => {
+      if (!isDragging) return;
+      handleSwipe();
+      isDragging = false;
+    });
+
+    viewport.addEventListener('mousedown', (e) => {
+      startX = e.clientX;
+      isDragging = true;
+    });
+
+    viewport.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      endX = e.clientX;
+    });
+
+    viewport.addEventListener('mouseup', () => {
+      if (!isDragging) return;
+      handleSwipe();
+      isDragging = false;
+    });
+
+    viewport.addEventListener('mouseleave', () => {
+      isDragging = false;
+    });
+
+    function handleSwipe() {
+      const threshold = 50;
+      const diff = startX - endX;
+      if (Math.abs(diff) > threshold) {
+        if (diff > 0 && currentIndex < totalSlides - 1) {
+          moveSlide(1);
+        } else if (diff < 0 && currentIndex > 0) {
+          moveSlide(-1);
+        }
+      }
+      startX = 0;
+      endX = 0;
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      toast.innerHTML = `<i class="fa-solid fa-circle-check" style="color: #10B981; font-size: 1.15rem;"></i> ${message}`;
+      toast.classList.add('active');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('active');
+      }, 3000);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' && currentIndex > 0) {
+        moveSlide(-1);
+      } else if (e.key === 'ArrowRight' && currentIndex < totalSlides - 1) {
+        moveSlide(1);
+      }
+    });
+  </script>
+</body>
+</html>

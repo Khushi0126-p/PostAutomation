@@ -1,0 +1,2779 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+PersonaOn Content Engine
+</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#f6f8fc;
+color:#111827;
+}
+
+.dashboard{
+max-width:1600px;
+margin:auto;
+padding:32px;
+}
+
+.card{
+background:white;
+border:1px solid #e5e7eb;
+border-radius:28px;
+box-shadow:
+0 2px 8px rgba(0,0,0,.04),
+0 20px 40px rgba(0,0,0,.04);
+}
+
+.hero{
+background:
+linear-gradient(
+135deg,
+#ffffff 0%,
+#f8fbff 100%
+);
+}
+
+.workflow-card{
+transition:.35s;
+}
+
+.workflow-card.active{
+border:2px solid #2563eb;
+transform:translateY(-2px);
+box-shadow:
+0 15px 35px rgba(37,99,235,.12);
+}
+
+.workflow-card.completed{
+background:#f0fdf4;
+border:2px solid #16a34a;
+}
+
+.metric{
+background:#fafafa;
+border:1px solid #ececec;
+border-radius:18px;
+}
+
+.locked{
+filter:blur(2px);
+pointer-events:none;
+opacity:.55;
+}
+
+.fade{
+animation:fade .4s ease;
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(8px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.upload-zone{
+
+border:2px dashed #cbd5e1;
+border-radius:24px;
+
+transition:.3s;
+
+}
+
+.upload-zone:hover{
+
+border-color:#2563eb;
+background:#f8fbff;
+
+}
+
+.theme-tag{
+
+padding:8px 14px;
+border-radius:999px;
+background:#eff6ff;
+color:#2563eb;
+font-size:12px;
+font-weight:600;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<!-- HERO -->
+
+<section
+class="card hero p-10 mb-8">
+
+<div class="flex flex-col lg:flex-row justify-between gap-10">
+
+<div>
+
+<div
+class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 text-blue-700 font-semibold text-sm mb-5">
+
+<i class="fa-solid fa-sparkles"></i>
+
+PERSONAON CONTENT ENGINE
+
+</div>
+
+<h1
+class="text-5xl font-extrabold leading-tight">
+
+Transform Expertise Into
+
+<br>
+
+Multi-Platform Influence
+
+</h1>
+
+<p
+class="text-gray-600 text-lg mt-6 max-w-3xl">
+
+Upload a blog, article, PDF or URL.
+
+PersonaOn extracts insights, identifies narratives,
+generates platform-specific content,
+routes it through approvals,
+and prepares it for distribution.
+
+</p>
+
+<div class="flex gap-3 mt-8">
+
+<button
+id="startWorkflow"
+class="bg-black text-white px-8 py-4 rounded-2xl font-semibold">
+
+<i class="fa-solid fa-play mr-2"></i>
+
+Analyze Blog
+
+</button>
+
+<button
+class="border px-8 py-4 rounded-2xl font-semibold">
+
+View Workflow
+
+</button>
+
+</div>
+
+</div>
+
+<div class="w-full lg:w-[420px]">
+
+<div class="metric p-6">
+
+<div class="text-sm text-gray-500">
+
+Expected Output
+
+</div>
+
+<div class="grid grid-cols-2 gap-3 mt-4">
+
+<div class="metric p-4 text-center">
+
+<div class="text-2xl font-bold">
+4
+</div>
+
+<div class="text-xs text-gray-500">
+Platforms
+</div>
+
+</div>
+
+<div class="metric p-4 text-center">
+
+<div class="text-2xl font-bold">
+16+
+</div>
+
+<div class="text-xs text-gray-500">
+Assets
+</div>
+
+</div>
+
+<div class="metric p-4 text-center">
+
+<div class="text-2xl font-bold">
+6
+</div>
+
+<div class="text-xs text-gray-500">
+Themes
+</div>
+
+</div>
+
+<div class="metric p-4 text-center">
+
+<div class="text-2xl font-bold">
+1
+</div>
+
+<div class="text-xs text-gray-500">
+Workflow
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- BLOG INPUT -->
+
+<section
+class="card p-8 mb-8">
+
+<div class="flex justify-between items-center mb-6">
+
+<div>
+
+<h2 class="text-2xl font-bold">
+
+Content Source
+
+</h2>
+
+<p class="text-gray-500">
+
+Upload a PDF or paste a blog URL.
+
+</p>
+
+</div>
+
+<div
+class="px-4 py-2 rounded-full bg-blue-50 text-blue-700 text-sm font-semibold">
+
+Step 1
+
+</div>
+
+</div>
+
+<div
+class="upload-zone p-10 text-center">
+
+<i class="fa-solid fa-file-arrow-up text-5xl text-blue-500 mb-5"></i>
+
+<h3 class="text-xl font-semibold">
+
+Drag & Drop Blog PDF
+
+</h3>
+
+<p class="text-gray-500 mt-2">
+
+or click to browse files
+
+</p>
+
+<input
+type="file"
+class="mt-5">
+
+</div>
+
+<div class="mt-8">
+
+<label class="font-medium">
+
+Blog URL
+
+</label>
+
+<input
+type="text"
+placeholder="https://yourblog.com/article"
+class="w-full border rounded-2xl p-4 mt-2">
+
+</div>
+
+</section>
+
+<!-- CONTENT INTELLIGENCE REPORT -->
+
+<section
+class="card p-8 mb-8">
+
+<div class="flex justify-between items-center mb-6">
+
+<div>
+
+<h2 class="text-2xl font-bold">
+
+Content Intelligence Report
+
+</h2>
+
+<p class="text-gray-500">
+
+Generated after blog analysis.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="grid md:grid-cols-3 gap-4">
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+Title
+</div>
+
+<div class="font-semibold mt-2">
+
+Awaiting Analysis
+
+</div>
+
+</div>
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+Audience
+</div>
+
+<div class="font-semibold mt-2">
+
+Awaiting Analysis
+
+</div>
+
+</div>
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+Content Assets
+</div>
+
+<div class="font-semibold mt-2">
+
+Awaiting Analysis
+
+</div>
+
+</div>
+
+</div>
+
+<div class="flex flex-wrap gap-3 mt-6">
+
+<div class="theme-tag">
+Work Memory
+</div>
+
+<div class="theme-tag">
+Professional Intelligence
+</div>
+
+<div class="theme-tag">
+Knowledge Compounding
+</div>
+
+<div class="theme-tag">
+Meeting Intelligence
+</div>
+
+<div class="theme-tag">
+Future Of Work
+</div>
+
+</div>
+
+</section>
+
+<!-- MAIN GRID -->
+
+<div class="grid xl:grid-cols-2 gap-8">
+
+<!-- LEFT PANEL -->
+
+<div class="space-y-5">
+<!-- WORKFLOW STEP 1 -->
+
+<div
+id="step1"
+class="card workflow-card p-6">
+
+<div class="flex justify-between items-start">
+
+<div>
+
+<h3 class="font-bold text-xl">
+
+1. Content Ingestion
+
+</h3>
+
+<p class="text-gray-500">
+
+Read blog PDF, article URL, or pasted content.
+
+</p>
+
+</div>
+
+<div id="status1">
+
+Waiting
+
+</div>
+
+</div>
+
+</div>
+
+<!-- WORKFLOW STEP 2 -->
+
+<div
+id="step2"
+class="card workflow-card p-6">
+
+<div class="flex justify-between items-start">
+
+<div>
+
+<h3 class="font-bold text-xl">
+
+2. Insight Extraction
+
+</h3>
+
+<p class="text-gray-500">
+
+Identify audience, themes, narratives and opportunities.
+
+</p>
+
+</div>
+
+<div id="status2">
+
+Waiting
+
+</div>
+
+</div>
+
+</div>
+
+<!-- WORKFLOW STEP 3 -->
+
+<div
+id="step3"
+class="card workflow-card p-6">
+
+<div class="flex justify-between items-start">
+
+<div>
+
+<h3 class="font-bold text-xl">
+
+3. Opportunity Discovery
+
+</h3>
+
+<p class="text-gray-500">
+
+Find content angles and platform-specific narratives.
+
+</p>
+
+</div>
+
+<div id="status3">
+
+Waiting
+
+</div>
+
+</div>
+
+</div>
+
+<!-- WORKFLOW STEP 4 -->
+
+<div
+id="step4"
+class="card workflow-card p-6">
+
+<div class="flex justify-between items-start">
+
+<div>
+
+<h3 class="font-bold text-xl">
+
+4. Platform Adaptation
+
+</h3>
+
+<p class="text-gray-500">
+
+Generate content tailored for each platform.
+
+</p>
+
+</div>
+
+<div id="status4">
+
+Waiting
+
+</div>
+
+</div>
+
+<div class="flex flex-wrap gap-2 mt-5">
+
+<span class="theme-tag">LinkedIn</span>
+<span class="theme-tag">X</span>
+<span class="theme-tag">Facebook</span>
+<span class="theme-tag">Reddit</span>
+
+</div>
+
+</div>
+
+<!-- WORKFLOW STEP 5 -->
+
+<div
+id="step5"
+class="card workflow-card p-6">
+
+<div class="flex justify-between items-start">
+
+<div>
+
+<h3 class="font-bold text-xl">
+
+5. Review & Approval
+
+</h3>
+
+<p class="text-gray-500">
+
+Review content before distribution.
+
+</p>
+
+</div>
+
+<div id="status5">
+
+Waiting
+
+</div>
+
+</div>
+
+</div>
+
+<!-- WORKFLOW STEP 6 -->
+
+<div
+id="step6"
+class="card workflow-card p-6">
+
+<div class="flex justify-between items-start">
+
+<div>
+
+<h3 class="font-bold text-xl">
+
+6. Distribution Ready
+
+</h3>
+
+<p class="text-gray-500">
+
+Prepare publishing queue and analytics forecast.
+
+</p>
+
+</div>
+
+<div id="status6">
+
+Waiting
+
+</div>
+
+</div>
+
+</div>
+
+<!-- LIVE STATUS -->
+
+<div
+class="card p-6">
+
+<h3 class="font-bold text-lg mb-4">
+
+Workflow Activity
+
+</h3>
+
+<ul
+id="workflowLog"
+class="space-y-3 text-sm">
+
+<li class="text-gray-500">
+
+Waiting for blog analysis...
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- RIGHT PANEL -->
+
+<div class="space-y-6">
+
+<!-- LOCKED CONTENT HUB -->
+
+<div
+id="contentHubWrapper"
+class="card p-8 locked">
+
+<div class="flex justify-between items-center mb-6">
+
+<div>
+
+<h2 class="text-2xl font-bold">
+
+Generated Content
+
+</h2>
+
+<p class="text-gray-500">
+
+Available after workflow completion
+
+</p>
+
+</div>
+
+<div
+class="px-4 py-2 rounded-full bg-gray-100 text-gray-600 text-sm font-semibold">
+
+Locked
+
+</div>
+
+</div>
+
+<div
+class="bg-gray-50 border rounded-2xl p-12 text-center">
+
+<i class="fa-solid fa-lock text-5xl text-gray-400 mb-5"></i>
+
+<h3 class="text-xl font-semibold">
+
+Content Generation In Progress
+
+</h3>
+
+<p class="text-gray-500 mt-3 max-w-lg mx-auto">
+
+PersonaOn is analyzing the content,
+identifying narratives,
+and preparing platform-specific content assets.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- ANALYTICS PREVIEW -->
+
+<div class="card p-8">
+
+<div class="flex justify-between items-center mb-6">
+
+<div>
+
+<h2 class="text-2xl font-bold">
+
+Content Opportunity Forecast
+
+</h2>
+
+<p class="text-gray-500">
+
+Projected content performance
+
+</p>
+
+</div>
+
+<i class="fa-solid fa-chart-line text-green-500 text-xl"></i>
+
+</div>
+
+<div class="grid md:grid-cols-2 gap-4">
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+
+LinkedIn Reach Potential
+
+</div>
+
+<div class="text-3xl font-bold mt-2">
+
+High
+
+</div>
+
+</div>
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+
+X Engagement Potential
+
+</div>
+
+<div class="text-3xl font-bold mt-2">
+
+Strong
+
+</div>
+
+</div>
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+
+Facebook Discussion Potential
+
+</div>
+
+<div class="text-3xl font-bold mt-2">
+
+Medium
+
+</div>
+
+</div>
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+
+Reddit Community Fit
+
+</div>
+
+<div class="text-3xl font-bold mt-2">
+
+High
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- THEMES -->
+
+<div class="card p-8">
+
+<div class="flex justify-between items-center mb-6">
+
+<div>
+
+<h2 class="text-2xl font-bold">
+
+Narratives Identified
+
+</h2>
+
+<p class="text-gray-500">
+
+Themes extracted from content
+
+</p>
+
+</div>
+
+</div>
+
+<div class="flex flex-wrap gap-3">
+
+<span class="theme-tag">
+Expertise On Demand
+</span>
+
+<span class="theme-tag">
+Work Memory
+</span>
+
+<span class="theme-tag">
+Knowledge Compounding
+</span>
+
+<span class="theme-tag">
+Professional Intelligence
+</span>
+
+<span class="theme-tag">
+Future Of Work
+</span>
+
+<span class="theme-tag">
+Relationship Context
+</span>
+
+<span class="theme-tag">
+AI Personas
+</span>
+
+<span class="theme-tag">
+Meeting Intelligence
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<!-- ===================================== -->
+<!-- HIDDEN CONTENT HUB (UNLOCKS LATER) -->
+<!-- ===================================== -->
+
+<div id="contentTemplates" class="hidden">
+
+    <!-- LINKEDIN -->
+
+    <div id="linkedinContent">
+
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 text-blue-700 text-sm font-semibold mb-5">
+            <i class="fa-brands fa-linkedin"></i>
+            LinkedIn
+        </div>
+
+        <h2 class="text-2xl font-bold mb-5">
+            The most valuable asset in modern work isn't information.
+        </h2>
+
+        <p class="mb-4">
+            It's context.
+        </p>
+
+        <p class="mb-4">
+            Every conversation creates insight.
+            Every meeting uncovers opportunities.
+            Every interaction adds another layer of understanding.
+        </p>
+
+        <p class="mb-4">
+            The challenge isn't capturing more information.
+        </p>
+
+        <p class="mb-4">
+            It's making knowledge accessible when it matters most.
+        </p>
+
+        <p class="mb-4">
+            Imagine starting every meeting with the right context.
+            Understanding previous discussions instantly.
+            Building on relationships instead of reconstructing them.
+        </p>
+
+        <p class="mb-4">
+            That's how expertise compounds.
+        </p>
+
+        <p class="mb-4">
+            The future of productivity isn't more tools.
+            It's better memory.
+        </p>
+
+        <p class="font-semibold mt-6">
+            How does your team preserve valuable context across meetings today?
+        </p>
+
+        <div class="mt-6 text-blue-600 font-medium">
+
+            #FutureOfWork
+            #KnowledgeManagement
+            #Productivity
+            #AI
+            #Founders
+            #WorkMemory
+
+        </div>
+
+    </div>
+
+    <!-- X -->
+
+    <div id="xContent">
+
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black text-white text-sm font-semibold mb-5">
+            <i class="fa-brands fa-x-twitter"></i>
+            X Thread
+        </div>
+
+        <h2 class="text-xl font-bold mb-5">
+            The best teams don't just collect information.
+        </h2>
+
+        <p class="mb-4">
+            They build memory.
+        </p>
+
+        <p class="mb-4">
+            Every meeting adds context.
+            Every interaction strengthens understanding.
+            Every conversation helps future decisions become better.
+        </p>
+
+        <p class="mb-4">
+            Knowledge becomes more valuable when it's easy to access.
+        </p>
+
+        <p class="mb-4">
+            That's where real leverage comes from.
+        </p>
+
+        <div class="mt-6">
+
+            <span class="font-medium text-gray-700">
+
+                #FutureOfWork
+                #AI
+                #Startups
+                #Productivity
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- FACEBOOK -->
+
+    <div id="facebookContent">
+
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold mb-5">
+            <i class="fa-brands fa-facebook"></i>
+            Facebook
+        </div>
+
+        <h2 class="text-xl font-bold mb-5">
+            Great work compounds when knowledge is shared.
+        </h2>
+
+        <p class="mb-4">
+            Every team creates valuable insights through conversations, meetings, and collaboration.
+        </p>
+
+        <p class="mb-4">
+            The opportunity is finding ways to make that knowledge easier to discover and reuse.
+        </p>
+
+        <p class="mb-4">
+            When context is available, people make faster decisions, build stronger relationships, and spend less time searching for answers.
+        </p>
+
+        <p class="mb-4">
+            That's why work memory is becoming such an important part of modern organizations.
+        </p>
+
+        <p class="font-semibold mt-5">
+            What systems help your team preserve and share knowledge today?
+        </p>
+
+    </div>
+
+    <!-- REDDIT -->
+
+    <div id="redditContent">
+
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100 text-orange-700 text-sm font-semibold mb-5">
+            <i class="fa-brands fa-reddit"></i>
+            Reddit Discussion
+        </div>
+
+        <h2 class="text-xl font-bold mb-5">
+            Curious how others approach organizational memory.
+        </h2>
+
+        <p class="mb-4">
+            As teams grow, more knowledge gets created through conversations than documentation.
+        </p>
+
+        <p class="mb-4">
+            Meeting discussions.
+            Customer calls.
+            Recruiting conversations.
+            Internal planning sessions.
+        </p>
+
+        <p class="mb-4">
+            A lot of valuable context lives inside those interactions.
+        </p>
+
+        <p class="mb-4">
+            What's been the most effective way you've seen teams capture and reuse that knowledge?
+        </p>
+
+        <ul class="list-disc ml-6 mt-4 space-y-2">
+
+            <li>Meeting notes?</li>
+            <li>Knowledge bases?</li>
+            <li>AI tools?</li>
+            <li>Internal documentation?</li>
+
+        </ul>
+
+        <p class="mt-5">
+            Interested to hear what works in practice.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- CONTENT HUB UI -->
+<!-- ===================================== -->
+
+<div id="actualContentHub" class="hidden">
+
+    <div class="card p-8">
+
+        <div class="flex justify-between items-center mb-8">
+
+            <div>
+
+                <h2 class="text-3xl font-bold">
+
+                    Generated Content Assets
+
+                </h2>
+
+                <p class="text-gray-500 mt-2">
+
+                    Personalized content generated from the uploaded blog
+
+                </p>
+
+            </div>
+
+            <div class="px-4 py-2 rounded-full bg-green-100 text-green-700 text-sm font-semibold">
+
+                Ready
+
+            </div>
+
+        </div>
+
+        <!-- TABS -->
+
+        <div class="grid grid-cols-4 gap-3 mb-8">
+
+            <button
+                class="platform-tab active border rounded-2xl p-4 font-semibold"
+                data-platform="linkedin">
+
+                <i class="fa-brands fa-linkedin mr-2"></i>
+
+                LinkedIn
+
+            </button>
+
+            <button
+                class="platform-tab border rounded-2xl p-4 font-semibold"
+                data-platform="x">
+
+                <i class="fa-brands fa-x-twitter mr-2"></i>
+
+                X
+
+            </button>
+
+            <button
+                class="platform-tab border rounded-2xl p-4 font-semibold"
+                data-platform="facebook">
+
+                <i class="fa-brands fa-facebook mr-2"></i>
+
+                Facebook
+
+            </button>
+
+            <button
+                class="platform-tab border rounded-2xl p-4 font-semibold"
+                data-platform="reddit">
+
+                <i class="fa-brands fa-reddit mr-2"></i>
+
+                Reddit
+
+            </button>
+
+        </div>
+
+        <!-- CONTENT AREA -->
+
+        <div
+            id="contentDisplay"
+            class="bg-gray-50 border rounded-3xl p-8 min-h-[450px]">
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- CONTENT INTELLIGENCE RESULTS -->
+<!-- ===================================== -->
+
+<div id="analysisResults" class="hidden mt-6">
+
+    <div class="card p-8">
+
+        <div class="flex justify-between items-center mb-6">
+
+            <div>
+
+                <h2 class="text-2xl font-bold">
+
+                    Analysis Results
+
+                </h2>
+
+                <p class="text-gray-500">
+
+                    Generated from uploaded content
+
+                </p>
+
+            </div>
+
+            <div class="px-4 py-2 rounded-full bg-green-100 text-green-700 text-sm font-semibold">
+
+                Complete
+
+            </div>
+
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+
+            <div class="metric p-5">
+
+                <div class="text-sm text-gray-500">
+
+                    Primary Narrative
+
+                </div>
+
+                <div class="font-semibold mt-2">
+
+                    Knowledge Compounds Through Context
+
+                </div>
+
+            </div>
+
+            <div class="metric p-5">
+
+                <div class="text-sm text-gray-500">
+
+                    Recommended Channels
+
+                </div>
+
+                <div class="font-semibold mt-2">
+
+                    LinkedIn, X, Facebook, Reddit
+
+                </div>
+
+            </div>
+
+            <div class="metric p-5">
+
+                <div class="text-sm text-gray-500">
+
+                    Estimated Assets
+
+                </div>
+
+                <div class="font-semibold mt-2">
+
+                    16+ Content Pieces
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<script>
+
+/* =========================================
+   STATE
+========================================= */
+
+let workflowCompleted = false;
+
+const startBtn =
+document.getElementById("startWorkflow");
+
+const workflowLog =
+document.getElementById("workflowLog");
+
+const contentHubWrapper =
+document.getElementById("contentHubWrapper");
+
+const actualContentHub =
+document.getElementById("actualContentHub");
+
+const analysisResults =
+document.getElementById("analysisResults");
+
+/* =========================================
+   TEMPLATES
+========================================= */
+
+const templates = {
+
+linkedin:
+document.getElementById("linkedinContent").innerHTML,
+
+x:
+document.getElementById("xContent").innerHTML,
+
+facebook:
+document.getElementById("facebookContent").innerHTML,
+
+reddit:
+document.getElementById("redditContent").innerHTML
+
+};
+
+/* =========================================
+   CONTENT HUB
+========================================= */
+
+function initializeTabs(){
+
+const display =
+document.getElementById("contentDisplay");
+
+display.innerHTML =
+templates.linkedin;
+
+const tabs =
+document.querySelectorAll(".platform-tab");
+
+tabs.forEach(tab=>{
+
+tab.addEventListener("click",()=>{
+
+tabs.forEach(btn=>{
+
+btn.classList.remove(
+"bg-black",
+"text-white"
+);
+
+});
+
+tab.classList.add(
+"bg-black",
+"text-white"
+);
+
+const platform =
+tab.dataset.platform;
+
+display.classList.add("opacity-0");
+
+setTimeout(()=>{
+
+display.innerHTML =
+templates[platform];
+
+display.classList.remove("opacity-0");
+
+display.classList.add("fade");
+
+},150);
+
+});
+
+});
+
+tabs[0].classList.add(
+"bg-black",
+"text-white"
+);
+
+}
+
+/* =========================================
+   HELPERS
+========================================= */
+
+function sleep(ms){
+
+return new Promise(resolve=>{
+
+setTimeout(resolve,ms);
+
+});
+
+}
+
+function activateStep(id){
+
+document
+.getElementById(id)
+.classList.add("active");
+
+}
+
+function completeStep(id){
+
+const card =
+document.getElementById(id);
+
+card.classList.remove("active");
+
+card.classList.add("completed");
+
+}
+
+function setStatus(id,text,color){
+
+document.getElementById(id)
+.innerHTML =
+
+`
+<div class="font-medium ${color}">
+${text}
+</div>
+`;
+
+}
+
+function addLog(message){
+
+workflowLog.innerHTML +=
+
+`
+<li class="text-gray-700">
+${message}
+</li>
+`;
+
+workflowLog.scrollTop =
+workflowLog.scrollHeight;
+
+}
+
+/* =========================================
+   CONTENT ANALYSIS
+========================================= */
+
+function populateAnalysis(){
+
+const metrics =
+document.querySelectorAll(".metric");
+
+if(metrics.length < 3) return;
+
+metrics[4].innerHTML = `
+<div class="text-sm text-gray-500">
+Title
+</div>
+<div class="font-semibold mt-2">
+Building Professional Memory
+</div>
+`;
+
+metrics[5].innerHTML = `
+<div class="text-sm text-gray-500">
+Audience
+</div>
+<div class="font-semibold mt-2">
+Founders, Investors, Recruiters
+</div>
+`;
+
+metrics[6].innerHTML = `
+<div class="text-sm text-gray-500">
+Content Assets
+</div>
+<div class="font-semibold mt-2">
+16+ Opportunities
+</div>
+`;
+
+}
+
+/* =========================================
+   WORKFLOW
+========================================= */
+
+async function runWorkflow(){
+
+if(workflowCompleted) return;
+
+workflowLog.innerHTML = "";
+
+startBtn.disabled = true;
+
+startBtn.innerHTML =
+
+`
+<i class="fa-solid fa-spinner fa-spin mr-2"></i>
+Analyzing...
+`;
+
+const steps = [
+
+{
+id:"step1",
+status:"status1",
+messages:[
+"Reading uploaded content",
+"Extracting structure",
+"Detecting primary narrative",
+"Understanding article context"
+]
+},
+
+{
+id:"step2",
+status:"status2",
+messages:[
+"Identifying audience segments",
+"Finding content themes",
+"Mapping discussion opportunities",
+"Extracting key insights"
+]
+},
+
+{
+id:"step3",
+status:"status3",
+messages:[
+"Building content strategy",
+"Creating platform narratives",
+"Generating content opportunities"
+]
+},
+
+{
+id:"step4",
+status:"status4",
+messages:[
+"Creating LinkedIn content",
+"Creating X thread",
+"Creating Facebook content",
+"Creating Reddit discussion"
+]
+},
+
+{
+id:"step5",
+status:"status5",
+messages:[
+"Reviewing generated assets",
+"Quality checking content",
+"Preparing approval package"
+]
+},
+
+{
+id:"step6",
+status:"status6",
+messages:[
+"Preparing distribution queue",
+"Building analytics forecast",
+"Finalizing workflow"
+]
+}
+
+];
+
+for(const step of steps){
+
+activateStep(step.id);
+
+for(const msg of step.messages){
+
+setStatus(
+step.status,
+msg,
+"text-blue-600"
+);
+
+addLog("• " + msg);
+
+await sleep(1200);
+
+}
+
+completeStep(step.id);
+
+setStatus(
+step.status,
+"Completed",
+"text-green-600"
+);
+
+await sleep(500);
+
+}
+
+/* ===========================
+   UNLOCK CONTENT HUB
+=========================== */
+
+workflowCompleted = true;
+
+contentHubWrapper.style.display =
+"none";
+
+actualContentHub.classList.remove(
+"hidden"
+);
+
+analysisResults.classList.remove(
+"hidden"
+);
+
+initializeTabs();
+
+populateAnalysis();
+
+startBtn.innerHTML =
+
+`
+<i class="fa-solid fa-check mr-2"></i>
+Analysis Complete
+`;
+
+startBtn.classList.remove(
+"bg-black"
+);
+
+startBtn.classList.add(
+"bg-green-600"
+);
+
+}
+
+/* =========================================
+   START BUTTON
+========================================= */
+
+startBtn.addEventListener(
+"click",
+runWorkflow
+);
+
+/* =========================================
+   DRAG & DROP
+========================================= */
+
+const uploadZone =
+document.querySelector(".upload-zone");
+
+const fileInput =
+document.querySelector(
+'input[type="file"]'
+);
+
+uploadZone.addEventListener(
+"dragover",
+(e)=>{
+
+e.preventDefault();
+
+uploadZone.classList.add(
+"bg-blue-50"
+);
+
+}
+);
+
+uploadZone.addEventListener(
+"dragleave",
+()=>{
+
+uploadZone.classList.remove(
+"bg-blue-50"
+);
+
+}
+);
+
+uploadZone.addEventListener(
+"drop",
+(e)=>{
+
+e.preventDefault();
+
+uploadZone.classList.remove(
+"bg-blue-50"
+);
+
+if(
+e.dataTransfer.files.length > 0
+){
+
+fileInput.files =
+e.dataTransfer.files;
+
+addLog(
+"PDF uploaded successfully"
+);
+
+}
+
+}
+);
+
+/* =========================================
+   URL DETECTION
+========================================= */
+
+const urlInput =
+document.querySelector(
+'input[type="text"]'
+);
+
+urlInput.addEventListener(
+"change",
+()=>{
+
+if(
+urlInput.value.trim().length > 0
+){
+
+addLog(
+"Blog URL detected"
+);
+
+}
+
+}
+);
+
+</script>
+<!-- ========================================= -->
+<!-- APPROVAL QUEUE -->
+<!-- ========================================= -->
+
+<div class="card p-8 mt-8">
+
+<div class="flex justify-between items-center mb-6">
+
+<div>
+
+<h2 class="text-2xl font-bold">
+
+Content Review Queue
+
+</h2>
+
+<p class="text-gray-500">
+
+Review generated assets before publishing
+
+</p>
+
+</div>
+
+<div class="px-4 py-2 rounded-full bg-amber-100 text-amber-700 text-sm font-semibold">
+
+Approval Stage
+
+</div>
+
+</div>
+
+<div class="space-y-4">
+
+<div class="border rounded-2xl p-5 flex justify-between items-center">
+
+<div>
+
+<div class="font-semibold">
+
+LinkedIn Thought Leadership Post
+
+</div>
+
+<div class="text-sm text-gray-500 mt-1">
+
+Professional audience · Founders · Operators
+
+</div>
+
+</div>
+
+<div class="flex gap-2">
+
+<button
+class="px-4 py-2 rounded-xl bg-green-100 text-green-700 font-medium">
+
+Approve
+
+</button>
+
+<button
+class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 font-medium">
+
+Edit
+
+</button>
+
+</div>
+
+</div>
+
+<div class="border rounded-2xl p-5 flex justify-between items-center">
+
+<div>
+
+<div class="font-semibold">
+
+X Conversation Starter
+
+</div>
+
+<div class="text-sm text-gray-500 mt-1">
+
+Short-form engagement content
+
+</div>
+
+</div>
+
+<div class="flex gap-2">
+
+<button
+class="px-4 py-2 rounded-xl bg-green-100 text-green-700 font-medium">
+
+Approve
+
+</button>
+
+<button
+class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 font-medium">
+
+Edit
+
+</button>
+
+</div>
+
+</div>
+
+<div class="border rounded-2xl p-5 flex justify-between items-center">
+
+<div>
+
+<div class="font-semibold">
+
+Facebook Community Post
+
+</div>
+
+<div class="text-sm text-gray-500 mt-1">
+
+Audience discussion content
+
+</div>
+
+</div>
+
+<div class="flex gap-2">
+
+<button
+class="px-4 py-2 rounded-xl bg-green-100 text-green-700 font-medium">
+
+Approve
+
+</button>
+
+<button
+class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 font-medium">
+
+Edit
+
+</button>
+
+</div>
+
+</div>
+
+<div class="border rounded-2xl p-5 flex justify-between items-center">
+
+<div>
+
+<div class="font-semibold">
+
+Reddit Discussion Thread
+
+</div>
+
+<div class="text-sm text-gray-500 mt-1">
+
+Community engagement format
+
+</div>
+
+</div>
+
+<div class="flex gap-2">
+
+<button
+class="px-4 py-2 rounded-xl bg-green-100 text-green-700 font-medium">
+
+Approve
+
+</button>
+
+<button
+class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 font-medium">
+
+Edit
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================================= -->
+<!-- DISTRIBUTION TIMELINE -->
+<!-- ========================================= -->
+
+<div class="card p-8 mt-8">
+
+<div class="flex justify-between items-center mb-8">
+
+<div>
+
+<h2 class="text-2xl font-bold">
+
+Distribution Timeline
+
+</h2>
+
+<p class="text-gray-500">
+
+Recommended publishing schedule
+
+</p>
+
+</div>
+
+<div class="px-4 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold">
+
+Buffer Ready
+
+</div>
+
+</div>
+
+<div class="space-y-5">
+
+<div class="flex items-center gap-5">
+
+<div class="w-4 h-4 rounded-full bg-blue-600"></div>
+
+<div>
+
+<div class="font-semibold">
+
+LinkedIn
+
+</div>
+
+<div class="text-sm text-gray-500">
+
+Tuesday · 09:00 AM
+
+</div>
+
+</div>
+
+</div>
+
+<div class="flex items-center gap-5">
+
+<div class="w-4 h-4 rounded-full bg-black"></div>
+
+<div>
+
+<div class="font-semibold">
+
+X Thread
+
+</div>
+
+<div class="text-sm text-gray-500">
+
+Tuesday · 01:00 PM
+
+</div>
+
+</div>
+
+</div>
+
+<div class="flex items-center gap-5">
+
+<div class="w-4 h-4 rounded-full bg-blue-500"></div>
+
+<div>
+
+<div class="font-semibold">
+
+Facebook
+
+</div>
+
+<div class="text-sm text-gray-500">
+
+Wednesday · 11:00 AM
+
+</div>
+
+</div>
+
+</div>
+
+<div class="flex items-center gap-5">
+
+<div class="w-4 h-4 rounded-full bg-orange-500"></div>
+
+<div>
+
+<div class="font-semibold">
+
+Reddit
+
+</div>
+
+<div class="text-sm text-gray-500">
+
+Wednesday · 06:00 PM
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================================= -->
+<!-- PERSONAON ANALYTICS -->
+<!-- ========================================= -->
+
+<div class="card p-8 mt-8">
+
+<div class="flex justify-between items-center mb-8">
+
+<div>
+
+<h2 class="text-2xl font-bold">
+
+Content Opportunity Forecast
+
+</h2>
+
+<p class="text-gray-500">
+
+PersonaOn distribution intelligence
+
+</p>
+
+</div>
+
+<i class="fa-solid fa-chart-line text-green-600 text-2xl"></i>
+
+</div>
+
+<div class="grid md:grid-cols-4 gap-4">
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+
+Content Assets
+
+</div>
+
+<div class="text-3xl font-bold mt-2">
+
+16+
+
+</div>
+
+<div class="text-xs text-green-600 mt-2">
+
+Across 4 channels
+
+</div>
+
+</div>
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+
+Narratives
+
+</div>
+
+<div class="text-3xl font-bold mt-2">
+
+8
+
+</div>
+
+<div class="text-xs text-green-600 mt-2">
+
+Distinct themes
+
+</div>
+
+</div>
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+
+Audience Segments
+
+</div>
+
+<div class="text-3xl font-bold mt-2">
+
+5
+
+</div>
+
+<div class="text-xs text-green-600 mt-2">
+
+Founders to operators
+
+</div>
+
+</div>
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+
+Distribution Channels
+
+</div>
+
+<div class="text-3xl font-bold mt-2">
+
+4
+
+</div>
+
+<div class="text-xs text-green-600 mt-2">
+
+Ready to publish
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================================= -->
+<!-- PERSONAON INSIGHT PANEL -->
+<!-- ========================================= -->
+
+<div class="card p-8 mt-8">
+
+<h2 class="text-2xl font-bold mb-6">
+
+Key Insight Extracted
+
+</h2>
+
+<div
+class="border-l-4 border-blue-600 pl-6 py-2">
+
+<p class="text-lg leading-relaxed">
+
+Every conversation contributes to a growing layer of professional intelligence.
+The real opportunity is not simply capturing information, but making context available whenever it is needed.
+
+</p>
+
+</div>
+
+<div class="grid md:grid-cols-3 gap-4 mt-8">
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+
+Primary Audience
+
+</div>
+
+<div class="font-semibold mt-2">
+
+Founders
+
+</div>
+
+</div>
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+
+Secondary Audience
+
+</div>
+
+<div class="font-semibold mt-2">
+
+Investors
+
+</div>
+
+</div>
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+
+Content Positioning
+
+</div>
+
+<div class="font-semibold mt-2">
+
+Future Of Work
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<!-- ========================================= -->
+<!-- APPROVAL QUEUE -->
+<!-- ========================================= -->
+
+<div class="card p-8 mt-8">
+
+<div class="flex justify-between items-center mb-6">
+
+<div>
+
+<h2 class="text-2xl font-bold">
+
+Content Review Queue
+
+</h2>
+
+<p class="text-gray-500">
+
+Review generated assets before publishing
+
+</p>
+
+</div>
+
+<div class="px-4 py-2 rounded-full bg-amber-100 text-amber-700 text-sm font-semibold">
+
+Approval Stage
+
+</div>
+
+</div>
+
+<div class="space-y-4">
+
+<div class="border rounded-2xl p-5 flex justify-between items-center">
+
+<div>
+
+<div class="font-semibold">
+
+LinkedIn Thought Leadership Post
+
+</div>
+
+<div class="text-sm text-gray-500 mt-1">
+
+Professional audience · Founders · Operators
+
+</div>
+
+</div>
+
+<div class="flex gap-2">
+
+<button
+class="px-4 py-2 rounded-xl bg-green-100 text-green-700 font-medium">
+
+Approve
+
+</button>
+
+<button
+class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 font-medium">
+
+Edit
+
+</button>
+
+</div>
+
+</div>
+
+<div class="border rounded-2xl p-5 flex justify-between items-center">
+
+<div>
+
+<div class="font-semibold">
+
+X Conversation Starter
+
+</div>
+
+<div class="text-sm text-gray-500 mt-1">
+
+Short-form engagement content
+
+</div>
+
+</div>
+
+<div class="flex gap-2">
+
+<button
+class="px-4 py-2 rounded-xl bg-green-100 text-green-700 font-medium">
+
+Approve
+
+</button>
+
+<button
+class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 font-medium">
+
+Edit
+
+</button>
+
+</div>
+
+</div>
+
+<div class="border rounded-2xl p-5 flex justify-between items-center">
+
+<div>
+
+<div class="font-semibold">
+
+Facebook Community Post
+
+</div>
+
+<div class="text-sm text-gray-500 mt-1">
+
+Audience discussion content
+
+</div>
+
+</div>
+
+<div class="flex gap-2">
+
+<button
+class="px-4 py-2 rounded-xl bg-green-100 text-green-700 font-medium">
+
+Approve
+
+</button>
+
+<button
+class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 font-medium">
+
+Edit
+
+</button>
+
+</div>
+
+</div>
+
+<div class="border rounded-2xl p-5 flex justify-between items-center">
+
+<div>
+
+<div class="font-semibold">
+
+Reddit Discussion Thread
+
+</div>
+
+<div class="text-sm text-gray-500 mt-1">
+
+Community engagement format
+
+</div>
+
+</div>
+
+<div class="flex gap-2">
+
+<button
+class="px-4 py-2 rounded-xl bg-green-100 text-green-700 font-medium">
+
+Approve
+
+</button>
+
+<button
+class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 font-medium">
+
+Edit
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================================= -->
+<!-- DISTRIBUTION TIMELINE -->
+<!-- ========================================= -->
+
+<div class="card p-8 mt-8">
+
+<div class="flex justify-between items-center mb-8">
+
+<div>
+
+<h2 class="text-2xl font-bold">
+
+Distribution Timeline
+
+</h2>
+
+<p class="text-gray-500">
+
+Recommended publishing schedule
+
+</p>
+
+</div>
+
+<div class="px-4 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold">
+
+Buffer Ready
+
+</div>
+
+</div>
+
+<div class="space-y-5">
+
+<div class="flex items-center gap-5">
+
+<div class="w-4 h-4 rounded-full bg-blue-600"></div>
+
+<div>
+
+<div class="font-semibold">
+
+LinkedIn
+
+</div>
+
+<div class="text-sm text-gray-500">
+
+Tuesday · 09:00 AM
+
+</div>
+
+</div>
+
+</div>
+
+<div class="flex items-center gap-5">
+
+<div class="w-4 h-4 rounded-full bg-black"></div>
+
+<div>
+
+<div class="font-semibold">
+
+X Thread
+
+</div>
+
+<div class="text-sm text-gray-500">
+
+Tuesday · 01:00 PM
+
+</div>
+
+</div>
+
+</div>
+
+<div class="flex items-center gap-5">
+
+<div class="w-4 h-4 rounded-full bg-blue-500"></div>
+
+<div>
+
+<div class="font-semibold">
+
+Facebook
+
+</div>
+
+<div class="text-sm text-gray-500">
+
+Wednesday · 11:00 AM
+
+</div>
+
+</div>
+
+</div>
+
+<div class="flex items-center gap-5">
+
+<div class="w-4 h-4 rounded-full bg-orange-500"></div>
+
+<div>
+
+<div class="font-semibold">
+
+Reddit
+
+</div>
+
+<div class="text-sm text-gray-500">
+
+Wednesday · 06:00 PM
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================================= -->
+<!-- PERSONAON ANALYTICS -->
+<!-- ========================================= -->
+
+<div class="card p-8 mt-8">
+
+<div class="flex justify-between items-center mb-8">
+
+<div>
+
+<h2 class="text-2xl font-bold">
+
+Content Opportunity Forecast
+
+</h2>
+
+<p class="text-gray-500">
+
+PersonaOn distribution intelligence
+
+</p>
+
+</div>
+
+<i class="fa-solid fa-chart-line text-green-600 text-2xl"></i>
+
+</div>
+
+<div class="grid md:grid-cols-4 gap-4">
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+
+Content Assets
+
+</div>
+
+<div class="text-3xl font-bold mt-2">
+
+16+
+
+</div>
+
+<div class="text-xs text-green-600 mt-2">
+
+Across 4 channels
+
+</div>
+
+</div>
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+
+Narratives
+
+</div>
+
+<div class="text-3xl font-bold mt-2">
+
+8
+
+</div>
+
+<div class="text-xs text-green-600 mt-2">
+
+Distinct themes
+
+</div>
+
+</div>
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+
+Audience Segments
+
+</div>
+
+<div class="text-3xl font-bold mt-2">
+
+5
+
+</div>
+
+<div class="text-xs text-green-600 mt-2">
+
+Founders to operators
+
+</div>
+
+</div>
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+
+Distribution Channels
+
+</div>
+
+<div class="text-3xl font-bold mt-2">
+
+4
+
+</div>
+
+<div class="text-xs text-green-600 mt-2">
+
+Ready to publish
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================================= -->
+<!-- PERSONAON INSIGHT PANEL -->
+<!-- ========================================= -->
+
+<div class="card p-8 mt-8">
+
+<h2 class="text-2xl font-bold mb-6">
+
+Key Insight Extracted
+
+</h2>
+
+<div
+class="border-l-4 border-blue-600 pl-6 py-2">
+
+<p class="text-lg leading-relaxed">
+
+Every conversation contributes to a growing layer of professional intelligence.
+The real opportunity is not simply capturing information, but making context available whenever it is needed.
+
+</p>
+
+</div>
+
+<div class="grid md:grid-cols-3 gap-4 mt-8">
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+
+Primary Audience
+
+</div>
+
+<div class="font-semibold mt-2">
+
+Founders
+
+</div>
+
+</div>
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+
+Secondary Audience
+
+</div>
+
+<div class="font-semibold mt-2">
+
+Investors
+
+</div>
+
+</div>
+
+<div class="metric p-5">
+
+<div class="text-sm text-gray-500">
+
+Content Positioning
+
+</div>
+
+<div class="font-semibold mt-2">
+
+Future Of Work
+
+</div>
+
+</div>
+
+</div>
+
+</div>
